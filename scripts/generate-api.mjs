@@ -1,0 +1,39 @@
+import ts from 'typescript';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const source = readFileSync('vendor/v0.12.0/kardyn.d.ts', 'utf8');
+const file = ts.createSourceFile('kardyn.d.ts', source, ts.ScriptTarget.Latest, true);
+const dir = 'site/v0.12.0/api';
+mkdirSync(dir, { recursive: true });
+const declarations = file.statements.filter(n => ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n));
+const names = declarations.map(n => n.name.text);
+for (const name of readdirSync(dir)) {
+  if (name.endsWith(".md") && name !== "index.md" && !names.includes(name.slice(0, -3))) unlinkSync(`${dir}/${name}`);
+}
+function description(node) {
+  return (node.jsDoc || []).map(d => typeof d.comment === 'string' ? d.comment : d.comment?.map(p => p.text).join('') || '').join('\n\n');
+}
+function references(text, self) {
+  return names.filter(n => n !== self && new RegExp(`\\b${n}\\b`).test(text)).map(n => `[${n}](./${n})`).join(' · ');
+}
+const digest = createHash('sha256').update(source).digest('hex');
+for (const node of declarations) {
+  const name = node.name.text;
+  const links = references(node.getText(file), name);
+  const lines = [`---\ntitle: ${name}\n---`, `# ${name}`, `v0.12.0 · [SDK source](https://github.com/kardynlabs/kardyn-engine/blob/v0.12.0/sdk/kardyn.d.ts#L${file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1})`, description(node)];
+  if (ts.isInterfaceDeclaration(node)) {
+    if (node.heritageClauses) lines.push(`Extends: ${references(node.heritageClauses.map(h => h.getText(file)).join(' '), name)}. Inherited members are documented on the parent interface.`);
+    for (const member of node.members) {
+      const heading = member.name?.getText(file) || 'Signature';
+      lines.push(`## ${heading}`, description(member), '```ts\n' + member.getText(file) + '\n```');
+    }
+  } else lines.push('```ts\n' + node.getText(file) + '\n```');
+  if (links) lines.push('## Related types', links);
+  writeFileSync(`${dir}/${name}.md`, lines.filter(Boolean).join('\n\n') + '\n');
+}
+writeFileSync(`${dir}/index.md`, `# TypeScript API\n\nThe complete public declarations from the pinned v0.12.0 SDK: ${names.length} interfaces and type aliases. Use search (Ctrl/Cmd+K) for a type or method, or start with [WorldApi](./WorldApi) and [KardynScript](./KardynScript).\n\nThese types describe the scripting contract; they do not guarantee every host implements every operation. Check [export support](../guides/exports). Missing entities commonly return null or false.\n\n[Original SDK](https://github.com/kardynlabs/kardyn-engine/blob/v0.12.0/sdk/kardyn.d.ts) · [Download local declaration](/sdk/kardyn.d.ts) · [SDK license](/sdk/LICENSE.txt)\n\n${names.map(n => `- [${n}](./${n})`).join('\n')}\n\n## Provenance\n\nSHA-256 of the vendored declaration:\n\n\`\`\`text\n${digest}\n\`\`\`\n\nPages are rebuilt by \`npm run api\` using the TypeScript parser. Edit the SDK snapshot only when deliberately updating the documented release; see the repository README for the update procedure.\n`);
+mkdirSync('site/public/sdk', { recursive: true });
+writeFileSync('site/public/sdk/kardyn.d.ts', source);
+writeFileSync('site/public/sdk/LICENSE.txt', readFileSync('vendor/v0.12.0/LICENSE'));
+console.log(`API: ${names.length} declarations, SHA-256 ${digest}`);
