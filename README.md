@@ -2,6 +2,10 @@
 
 Standalone static documentation for **Kardyn v0.15.0, v0.14.0, v0.13.0 and v0.12.0**, with editable Markdown guides, local full-text search, and a reference generated from the official SDK.
 
+## GitHub Pages
+
+[Open the documentation](https://kardynlabs.github.io/docs/). Pushes to `main` run the tests, build with `DOCS_BASE=/docs/`, check generated links and publish `site/.vitepress/dist/`. To redeploy, run **Deploy to GitHub Pages** on `main` in Actions.
+
 ## Work locally
 
 Requires Node.js 20.19+ (Node 22 or 24 recommended) and npm. Install from the lockfile:
