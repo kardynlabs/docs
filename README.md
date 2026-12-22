@@ -1,6 +1,6 @@
 # Kardyn developer documentation
 
-Standalone static documentation for **Kardyn v0.13.0 and v0.12.0**, with editable Markdown guides, local full-text search, and a reference generated from the official SDK.
+Standalone static documentation for **Kardyn v0.14.0, v0.13.0 and v0.12.0**, with editable Markdown guides, local full-text search, and a reference generated from the official SDK.
 
 ## Work locally
 
@@ -43,19 +43,23 @@ The theme uses system fonts, graphite surfaces and mint/teal accents with light 
 
 ## Validate gameplay with the official engine
 
-Ordinary build and test commands require no engine. To separately run the gameplay and export checks, provide the official v0.13.0 executable yourself:
+Ordinary build and test commands require no engine. To separately run the gameplay and export checks, provide the official v0.14.0 executable yourself:
 
 ```sh
-KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
+KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.14.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
 ```
 
-Set `KARDYN_VERSION=v0.12.0` to verify the retained examples with its matching executable. The script rejects mismatched versions, sets `KARDYN_TELEMETRY=0`, validates v0.13.0 project graphs, checks three projects, a replay and a rejected mismatched replay, then generates/verifies a bundle and creates native/web export artifacts in ignored `.verification/`. It does not install an engine, open windows, launch a browser or publish anything. Samples use a local copy of the SDK, with strict TypeScript checks in `npm test`.
+Set `KARDYN_VERSION=v0.13.0` or `KARDYN_VERSION=v0.12.0` to verify the retained examples with its matching executable. The script rejects mismatched versions, sets `KARDYN_TELEMETRY=0`, validates v0.14.0 project graphs, checks five projects (including the impact lab and initialization assertions), a replay and a rejected mismatched replay, then generates/verifies a bundle and creates native/web export artifacts in ignored `.verification/`. It does not install an engine, open windows, launch a browser or publish anything. Samples use a local copy of the SDK, with strict TypeScript checks in `npm test`.
 
 ## Maintain the API and release history
 
-The version registry is `scripts/versions.mjs`, newest verified release first. It supplies API generation, navigation, example type checks, SDK/license downloads and engine verification. The v0.13.0 SDK has 59 public interfaces and type aliases and SHA-256 `315247ba9eab3421d18f6862d2367de9f18c327c8ce68ea8df587436b295ceaa`. v0.12.0 retains its 51 declarations and SHA-256 `f064c3479e6bec2011c452a8ee7b7fd72d159ed6e6c6d39d1d86830d5b16bb04`.
+The version registry is `scripts/versions.mjs`, newest verified release first. It supplies API generation, navigation, example type checks, SDK/license downloads and engine verification. The v0.14.0 SDK has 65 public interfaces and type aliases and SHA-256 `e3fe24585c417b8374bb3d13a65ebe03c7c529eef2c2b5e10a4703a016b6d8ff`. The v0.13.0 SDK has 59 public interfaces and type aliases and SHA-256 `315247ba9eab3421d18f6862d2367de9f18c327c8ce68ea8df587436b295ceaa`. v0.12.0 retains its 51 declarations and SHA-256 `f064c3479e6bec2011c452a8ee7b7fd72d159ed6e6c6d39d1d86830d5b16bb04`.
 
-The v0.13.0 SDK and license are copied without changes from the verified signed official Linux release archive. Its runnable samples live in `examples/v0.13.0/`; the original `examples/` paths and `/sdk/` downloads remain v0.12.0. New downloads use `/sdk/v0.13.0/`. Each generated API index includes its digest and pinned source links. Edit snapshots only to correct a verified release, then regenerate and validate.
+The v0.14.0 SDK and license are copied without changes from the verified signed official Linux release archive. Its runnable samples live in `examples/v0.14.0/`; the original `examples/` paths and `/sdk/` downloads remain v0.12.0. New downloads use `/sdk/v0.14.0/`; `/sdk/v0.13.0/` stays pinned to v0.13.0. Each generated API index includes its digest and pinned source links. Edit snapshots only to correct a verified release, then regenerate and validate.
+
+The v0.14.0 installer at the release tag still defaults to v0.13.0. The installation guide pins both the script URL and `KARDYN_VERSION=v0.14.0`. New guides cover mixing and masks, IK ground probes, motion cues, physics diagnostics and native initialization staging. Initialization commits files separately; it is not an atomic batch.
+
+The impact lab copies the tagged scene, script and courier mesh, adjusting only its script name and SDK import for this repository. It asserts contact, a single clip cue and recovery. The initialization example checks reads after writes and preference bounds in memory under `test`; it does not establish disk rollback or crash safety.
 
 To add the next version after it is verified:
 
@@ -67,4 +71,4 @@ To add the next version after it is verified:
 
 Builds remain standalone and offline after dependency installation. External versioned source links are not network-crawled by local link tests. Engine tests verify native simulation and generated artifacts, not GPU output, browser behavior or mobile toolchains. The Citadel guide references the full official archive rather than duplicating its assets here.
 
-Sources: [v0.13.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.13.0), [v0.12.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.12.0). Guides distinguish native behavior from standalone browser-player limitations.
+Sources: [v0.14.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.14.0), [v0.13.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.13.0), [v0.12.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.12.0). Guides distinguish native behavior from standalone browser-player limitations.

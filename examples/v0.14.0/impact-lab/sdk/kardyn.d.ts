@@ -1,0 +1,863 @@
+// Type definitions for the Kardyn scripting runtime.
+
+/** Continuous particles. Offset and velocity use entity local space; lifetimes use seconds. */
+export interface ParticleEmitterDesc {
+  /** Particles per second, accumulated on fixed simulation ticks. */
+  rate?: number;
+  offset?: [number, number, number];
+  velocity?: [number, number, number];
+  spread?: number;
+  colorStart?: [number, number, number, number];
+  colorEnd?: [number, number, number, number];
+  sizeStart?: number;
+  sizeEnd?: number;
+  lifetime?: number;
+  gravityScale?: number;
+  enabled?: boolean;
+}
+export interface TrailDesc {
+  width?: number;
+  lifetime?: number;
+  colorStart?: [number, number, number, number];
+  colorEnd?: [number, number, number, number];
+  minDistance?: number;
+  enabled?: boolean;
+}
+export interface Vec2 {
+  x: number;
+  y: number;
+}
+
+export interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface Quat {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+}
+
+export interface Ray {
+  origin: Vec3;
+  direction: Vec3;
+}
+
+export interface EntityState {
+  name: string;
+  tags: string[];
+  position: Vec3;
+  rotation: Quat;
+  linearVelocity: Vec3;
+  angularVelocity: Vec3;
+}
+
+/** Native contact response measured before the physics solver runs. */
+export interface Impact {
+  tick: number;
+  other: string;
+  speed: number;
+  point: [number, number, number];
+  normal: [number, number, number];
+  remainingTicks: number;
+}
+
+export interface ImpactApi {
+  watch(entity: string, spec: { minSpeed: number; recoveryTicks: number; parameter?: string }): boolean;
+  get(entity: string): Impact | null;
+  stop(entity: string): boolean;
+}
+
+export interface CollisionEvent {
+  tick: number;
+  entityA: string;
+  entityB: string;
+  point: Vec3;
+  normal: Vec3;
+  isSensor: boolean;
+}
+
+export interface RaycastHit {
+  entity: string;
+  point: Vec3;
+  normal: Vec3;
+  distance: number;
+}
+
+/** Entry fields match raycast. A clipped or open surface has no exit. */
+export interface RaySpan extends RaycastHit {
+  exit: RaycastHit | null;
+}
+
+export type NavPoint = [number, number, number];
+
+export type NavigationSurface =
+  | { kind: "grid"; origin: [number, number]; size: [number, number]; cellSize: number;
+      blocked?: [number, number][] }
+  | { kind: "mesh"; vertices: NavPoint[]; triangles: [number, number, number][] };
+
+export interface SpatialFilter {
+  /** Collision layer bits to include. Defaults to all layers. */
+  layers?: number;
+  exclude?: string;
+}
+
+export interface RoundSpec {
+  origin: [number, number, number];
+  direction: [number, number, number];
+  maxDistance: number;
+  exclude?: string;
+  energy: number;
+  momentum: number;
+  /** Energy per world unit. Strongest matching tag wins. Untagged cover stops the round. */
+  resistanceByTag: Record<string, number>;
+}
+
+/** The exit is null when the round stops in the material. */
+export interface RoundImpact extends RaySpan {
+  energyIn: number;
+  energyOut: number;
+  impulse: number;
+}
+
+export interface CharacterMoveOptions {
+  /** Resize a 3D kinematic capsule, retaining foot position and checking overhead clearance. */
+  capsuleHalfHeight?: number;
+  maxSlopeDeg?: number;
+  stepHeight?: number;
+  skinWidth?: number;
+  maxSlides?: number;
+}
+
+export interface CharacterMoveResult {
+  /** Actual half height after the clearance check. */
+  capsuleHalfHeight?: number;
+  position: Vec3;
+  grounded: boolean;
+  hitWall: boolean;
+  hitCeiling: boolean;
+  groundNormal: Vec3;
+}
+
+/** Native 3D motor. Supply intent each fixed tick. Positive forward faces -Z at yaw zero. */
+export interface ThirdPersonInput {
+  right?: number;
+  forward?: number;
+  /** Radians, positive to the right. Defaults to the active camera heading. */
+  yaw?: number;
+  sprint?: boolean;
+  /** Jump and dodge fire on the rising edge while grounded. */
+  jump?: boolean;
+  dodge?: boolean;
+  speed?: number;
+  sprintSpeed?: number;
+  acceleration?: number;
+  jumpSpeed?: number;
+  /** Downward acceleration. Defaults to the scene's downward gravity. */
+  gravity?: number;
+  dodgeSpeed?: number;
+  dodgeDuration?: number;
+  dodgeCooldown?: number;
+  /** Radians per second. Set to zero to leave orientation to the game. */
+  turnSpeed?: number;
+  /** Minimum horizontal approach distance while locked. Zero disables the limit. */
+  lockStopDistance?: number;
+  stepHeight?: number;
+  maxSlopeDeg?: number;
+}
+
+export interface ThirdPersonResult extends CharacterMoveResult {
+  /** Actual displacement per second after collision response. */
+  velocity: Vec3;
+  planarSpeed: number;
+  dodging: boolean;
+}
+
+/** Native 3D orbit. All angles in radians. Look deltas are per tick. */
+export interface OrbitCameraInput {
+  yaw?: number;
+  pitch?: number;
+  lookX?: number;
+  lookY?: number;
+  distance?: number;
+  height?: number;
+  /** Sphere radius for camera clearance. */
+  radius?: number;
+  /** Smoothing rate in inverse seconds. Set to zero for an immediate response. */
+  response?: number;
+  /** Collision layer mask. Zero disables collision. */
+  layers?: number;
+  lockTarget?: string | null;
+  /** View angle in radians relative to the target heading. */
+  lockYawOffset?: number;
+}
+
+export interface OrbitView {
+  yaw: number;
+  pitch: number;
+  locked: boolean;
+  /** Unsmoothed heading toward the lock target, independent of the camera offset. */
+  targetYaw?: number;
+}
+
+export interface StateApi {
+  get<T = unknown>(key: string): T | null;
+  set(key: string, value: unknown): void;
+  delete(key: string): boolean;
+  keys(): string[];
+  clear(): void;
+}
+
+export interface DebugApi {
+  clear(): void;
+  line(
+    from: [number, number, number],
+    to: [number, number, number],
+    color?: [number, number, number, number],
+  ): void;
+  box(
+    center: [number, number, number],
+    halfExtents: [number, number, number],
+    color?: [number, number, number, number],
+  ): void;
+  sphere(
+    center: [number, number, number],
+    radius: number,
+    color?: [number, number, number, number],
+  ): void;
+}
+
+export interface Decal {
+  position: [number, number, number];
+  normal: [number, number, number];
+  radius: number;
+  depth: number;
+  color: [number, number, number, number];
+}
+
+export interface PostProcessSpec {
+  /** Directional contact shadow strength in [0, 1]. */
+  contactShadows?: number;
+  /** Replace the active world projections, up to 16. Pass [] to clear. */
+  decals?: Decal[];
+  tonemap?: boolean;
+  exposure?: number;
+  bloomIntensity?: number;
+  bloomThreshold?: number;
+  fogColor?: [number, number, number] | null;
+  fogStart?: number;
+  fogEnd?: number;
+  ssaoIntensity?: number;
+  ssaoRadius?: number;
+}
+
+export type MouseButton = "left" | "right" | "middle" | "MouseLeft" | "MouseRight" | "MouseMiddle";
+
+export interface InputApi {
+  /** Replace the digital bindings for an action. An empty list clears it. */
+  bindAction(name: string, keys: string[]): boolean;
+  isActionDown(name: string): boolean;
+  wasActionPressed(name: string): boolean;
+  wasActionReleased(name: string): boolean;
+  /** Linux controller pulse. Strength 0..1, seconds 0..5, capped at the maximum.
+   * Zero cancels. Negative or non-finite values are ignored. Unsupported hosts do nothing. */
+  rumble(strength: number, durationSeconds: number): void;
+  isKeyDown(key: string): boolean;
+  wasKeyPressed(key: string): boolean;
+  wasKeyReleased(key: string): boolean;
+  /** touchControls is 1 on mobile hosts. With camera.pointer_lock, lookX and lookY give relative mouse motion in radians per tick. */
+  axis(name: string): number;
+  isMouseDown(button: MouseButton): boolean;
+  wasMousePressed(button: MouseButton): boolean;
+  wasMouseReleased(button: MouseButton): boolean;
+  mousePosition(): Vec2;
+  mouseDelta(): Vec2;
+  scrollDelta(): Vec2;
+}
+
+export type TextAlign = "left" | "center" | "right";
+export type AudioBus = "master" | "sfx" | "music";
+
+export type MenuWidget =
+  | { kind: "flex"; row?: boolean; gap?: number; weights?: number[]; children: MenuWidget[] }
+  | { kind: "grid"; columns: number; gap?: number; children: MenuWidget[] }
+  | { kind: "label"; text: string; size?: number }
+  | { kind: "button"; id: string; text: string }
+  | { kind: "slider"; id: string; text: string; value: number; step?: number };
+
+export interface MenuSpec {
+  width: number;
+  height: number;
+  /** Freeze world simulation while input and script ticks continue. */
+  pause?: boolean;
+  root: MenuWidget;
+}
+
+export type MenuAction =
+  | { kind: "press"; id: string }
+  | { kind: "change"; id: string; value: number };
+
+export interface HudApi {
+  /** Native only. Set once when opening. Pass null to close. */
+  setMenu(spec: MenuSpec | null): boolean;
+  /** The action for this tick, with slider values in whole percent. */
+  menuAction(): MenuAction | null;
+  clear(): void;
+  rect(x: number, y: number, w: number, h: number, color?: [number, number, number, number]): void;
+  panel(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    fillColor?: [number, number, number, number],
+    borderColor?: [number, number, number, number],
+    borderPx?: number,
+  ): void;
+  bar(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    value: number,
+    bgColor?: [number, number, number, number],
+    fillColor?: [number, number, number, number],
+  ): void;
+  text(
+    x: number,
+    y: number,
+    text: string,
+    scale?: number,
+    color?: [number, number, number, number],
+    align?: TextAlign,
+  ): void;
+}
+
+export interface SpawnEntitySpec {
+  /** Reuse the mesh and size of a named 3D scene entity, including hidden templates. */
+  meshSource?: string;
+  name: string;
+  tags?: string[];
+  position?: [number, number, number];
+  rotationDeg?: [number, number, number];
+  bodyType?: "static" | "dynamic" | "kinematic";
+  mass?: number;
+  friction?: number;
+  restitution?: number;
+  fixedRotation?: boolean;
+  ccd?: boolean;
+  shape?: "box" | "circle" | "sphere" | "capsule";
+  halfExtents?: [number, number, number];
+  radius?: number;
+  halfHeight?: number;
+  layer?: number;
+  mask?: number;
+  color?: [number, number, number, number];
+  linearVelocity?: [number, number, number];
+  parent?: string;
+  parentBone?: string;
+}
+
+/** Native 2D or 3D arc from the actor origin to visible collider centers. */
+export interface TargetArc {
+  range: number;
+  /** Defaults to 60 degrees. Use 180 for all directions. */
+  halfAngleDeg?: number;
+  /** World direction. Defaults to local +X in 2D and local -Z in 3D. */
+  direction?: [number, number, number];
+  tag?: string;
+  layers?: number;
+  occluders?: number;
+}
+
+export interface EffectSpec {
+  id: string;
+  durationTicks: number;
+  maxStacks?: number;
+  pulse?: { intervalTicks: number; damage: number };
+  silence?: boolean;
+  /** meleeDamage and meleeArmor affect native contact. Other keys are game-defined. */
+  modifiers?: Record<string, number>;
+}
+
+export interface AbilitySpec {
+  cooldownTicks: number;
+  /** Omit to cast on the owner. */
+  target?: TargetArc;
+  damage?: number;
+  effect?: EffectSpec;
+}
+
+export interface ActiveEffect {
+  spec: EffectSpec;
+  stacks: number;
+  remainingTicks: number;
+  nextPulseTicks: number | null;
+}
+
+/** Native 2D and 3D. Durations count unpaused simulation ticks including the cast tick. */
+export interface AbilityApi {
+  define(actor: string, id: string, spec: AbilitySpec): boolean;
+  /** Returns the affected entity, or null if the cast failed. */
+  cast(actor: string, id: string): string | null;
+  /** Unknown actor or ability returns null. A ready timer returns zero. */
+  cooldown(actor: string, id: string): number | null;
+  apply(actor: string, effect: EffectSpec): boolean;
+  remove(actor: string, id: string): boolean;
+  status(actor: string, id: string): ActiveEffect | null;
+  modifier(actor: string, key: string): number;
+}
+
+export interface MeleeSpec {
+  hitbox: TargetArc;
+  damage: number;
+  /** Added speed away from the attacker. */
+  knockback?: number;
+  windupTicks?: number;
+  activeTicks?: number;
+  recoveryTicks?: number;
+}
+
+/** Native kinematic behavior on a configured navigation surface. */
+export interface NpcSpec {
+  speed: number;
+  radius: number;
+  patrol?: [number, number, number][];
+  follow?: string;
+  /** Defaults to 1.5 world units. */
+  followDistance?: number;
+  /** Acquire living targets with this tag. Omit for peaceful movement. */
+  sight?: TargetArc & {tag: string};
+  /** Inherits the sight tag. The actor faces the target before winding up. */
+  attack?: MeleeSpec;
+  /** Pursue the last seen position after losing sight. */
+  memoryTicks?: number;
+  /** Additional ticks after recovery before another attack. */
+  cooldownTicks?: number;
+  /** Return to the starting point at or below this health. */
+  retreatHealth?: number;
+}
+
+export interface NpcState {
+  mode: "idle" | "patrol" | "follow" | "chase" | "search" | "attack"
+    | "guard" | "retreat" | "return" | "defeated";
+  target: string | null;
+  waypoint: number;
+  cooldownTicks: number;
+  memoryTicks: number;
+  lastSeen: [number, number, number] | null;
+}
+
+export interface CombatState {
+  health: number | null;
+  phase: "idle" | "windup" | "active" | "recovery";
+  /** Hits resolved during the last completed simulation step. */
+  hits: { target: string; damage: number; remaining: number }[];
+}
+
+/** Native glTF pose mixing driven by the base clip clock. */
+export interface AnimationMix {
+  tree?: {
+    value: number;
+    /** Two to sixteen points in strictly increasing threshold order. */
+    points: { at: number; clip: string }[];
+  };
+  /** Later layers override earlier layers on the same animated channels. */
+  layers?: {
+    clip: string;
+    bones: string[];
+    descendants?: boolean;
+    weight: number;
+    speed?: number;
+    /** Seconds relative to the scaled base playback time. */
+    offset?: number;
+    looping?: boolean;
+  }[];
+}
+
+/** Three consecutive glTF nodes. Pole and target are mesh-local points. */
+export type IKChain = {
+  root: string;
+  mid: string;
+  tip: string;
+  pole: [number, number, number];
+  /** Rotation influence from 0 to 1, default 1. */
+  weight?: number;
+} & (
+  | { target: [number, number, number]; ground?: never }
+  | {
+      target?: never;
+      /** Probe from above the animated tip to below it, in world units. */
+      ground: { above: number; below: number; offset?: number; align?: boolean; layers?: number };
+    }
+);
+
+export interface AnimationCue {
+  name: string;
+  /** Clip time in seconds. */
+  time: number;
+}
+
+export interface AnimationMotionSpec {
+  /** Extract horizontal movement from a glTF scene root. Include local Y with vertical. */
+  root?: { node: string; vertical?: boolean };
+  /** Named base clips. Events use (0, duration] and markers use [0, duration). */
+  clips?: Record<string, { events?: AnimationCue[]; markers?: AnimationCue[] }>;
+}
+
+export interface AnimationControlSpec {
+  clip?: string;
+  playing?: boolean;
+  looping?: boolean;
+  speed?: number;
+  resetTime?: boolean;
+  /** Crossfade seconds from the visible outgoing pose, including interrupted transitions. */
+  blendDuration?: number;
+}
+
+export interface PointLightSpec {
+  position?: [number, number, number];
+  color?: [number, number, number];
+  intensity?: number;
+  range?: number;
+  direction?: [number, number, number] | null;
+  coneDeg?: number | null;
+  shadowCaster?: boolean;
+}
+
+export interface ParticleBurstSpec {
+  /** Render a 3D ribbon from this offset to each particle. */
+  tailOffset?: [number, number, number];
+  /** Extend each 3D ribbon backwards along its velocity by this duration. */
+  streakSeconds?: number;
+  /** Use camera-relative positions and velocities with the foreground depth range. */
+  cameraSpace?: boolean;
+  position?: [number, number, number];
+  velocity?: [number, number, number];
+  spread?: number;
+  count?: number;
+  color?: [number, number, number, number];
+  size?: number;
+  lifetime?: number;
+  gravityScale?: number;
+}
+
+export interface InventoryCatalog {
+  /** Number of backpack stacks, from 1 to 256. */
+  capacity: number;
+  items: Record<string, {
+    maxStack?: number;
+    slot?: string;
+    modifiers?: Record<string, number>;
+  }>;
+}
+
+export interface InventoryView {
+  capacity: number;
+  stacks: { item: string; count: number }[];
+  equipped: Record<string, string | undefined>;
+  modifiers: Record<string, number | undefined>;
+}
+
+/** Native 2D and 3D. Mutations are atomic. Counts exclude worn equipment. */
+export interface InventoryApi {
+  configure(owner: string, catalog: InventoryCatalog): boolean;
+  add(owner: string, item: string, count?: number): boolean;
+  remove(owner: string, item: string, count?: number): boolean;
+  transfer(from: string, to: string, item: string, count?: number): boolean;
+  equip(owner: string, slot: string, item: string): boolean;
+  unequip(owner: string, slot: string): boolean;
+  inspect(owner: string): InventoryView | null;
+  count(owner: string, item: string): number;
+  equipped(owner: string, slot: string): string | null;
+  modifier(owner: string, key: string): number;
+}
+
+/** Native only. Each value is copied and must fit in 4096 bytes of JSON. */
+export interface ComponentApi {
+  set(entity: string, key: string, value: unknown): boolean;
+  get<T = unknown>(entity: string, key: string): T | null;
+  has(entity: string, key: string): boolean;
+  remove(entity: string, key: string): boolean;
+  keys(entity: string): string[];
+  /** Names of live entities with all 1 to 16 requested components, sorted by name. */
+  query(...keys: string[]): string[];
+}
+
+export interface GameEvent<T = unknown> {
+  /** Tick when the event was emitted. */
+  tick: number;
+  topic: string;
+  payload: T;
+}
+
+/** Native only. All readers see the same events for one tick after emission. */
+export interface EventApi {
+  emit(topic: string, payload?: unknown): boolean;
+  read<T = unknown>(topic?: string): GameEvent<T>[];
+}
+
+export interface PoolTemplate {
+  /** Reuse the mesh, size and material of a named 3D scene entity, including hidden templates. */
+  meshSource?: string;
+  tags?: string[];
+  position?: [number, number, number];
+  rotationDeg?: [number, number, number];
+  scale?: [number, number, number];
+  bodyType?: "static" | "dynamic" | "kinematic";
+  mass?: number;
+  friction?: number;
+  restitution?: number;
+  linearDamping?: number;
+  angularDamping?: number;
+  gravityScale?: number;
+  fixedRotation?: boolean;
+  ccd?: boolean;
+  shape?: "box" | "circle" | "sphere" | "capsule";
+  halfExtents?: [number, number, number];
+  radius?: number;
+  halfHeight?: number;
+  isSensor?: boolean;
+  layer?: number;
+  mask?: number;
+  color?: [number, number, number, number];
+  emissive?: [number, number, number];
+  linearVelocity?: [number, number, number];
+  angularVelocity?: [number, number, number];
+  castShadow?: boolean;
+  health?: number;
+  emitter?: ParticleEmitterDesc;
+  trail?: TrailDesc;
+  parent?: string;
+  parentBone?: string;
+}
+
+export interface PoolSpec {
+  /** Fixed slot capacity, from 1 to 4096. */
+  capacity: number;
+  /** Optional number of slot buffers to pre-allocate at creation (0 to capacity). */
+  prewarm?: number;
+  template?: PoolTemplate;
+}
+
+export interface PoolAcquireSpec {
+  position?: [number, number, number];
+  rotationDeg?: [number, number, number];
+  scale?: [number, number, number];
+  linearVelocity?: [number, number, number];
+  angularVelocity?: [number, number, number];
+  color?: [number, number, number, number];
+  emissive?: [number, number, number];
+  health?: number | null;
+  parent?: string | null;
+  parentBone?: string | null;
+}
+
+export interface PoolStats {
+  capacity: number;
+  active: number;
+  available: number;
+  peakActive: number;
+  acquires: number;
+  releases: number;
+  reused: number;
+}
+
+/** Native 2D and 3D scene-local entity pools. Pooled entities are not persistent across scenes. */
+export interface PoolApi {
+  create(pool: string, spec: PoolSpec): boolean;
+  /** Acquire a slot and spawn a live entity reset to the template, or null when full or invalid. */
+  acquire(pool: string, overrides?: PoolAcquireSpec): string | null;
+  /** Despawn a live pooled entity and return its slot. Rejects stale, repeated or non-pooled names. */
+  release(entity: string): boolean;
+  /** Despawn all active entities in the pool and return how many were released. */
+  releaseAll(pool: string): number;
+  /** Despawn all active entities in the pool and remove the pool definition. */
+  destroy(pool: string): boolean;
+  isActive(entity: string): boolean;
+  poolOf(entity: string): string | null;
+  stats(pool: string): PoolStats | null;
+  list(): string[];
+}
+
+export interface WorldApi {
+  readonly tick: number;
+  readonly dt: number;
+  readonly elapsedSecs: number;
+  readonly hasReplay: boolean;
+  readonly isTest: boolean;
+  /** A native menu is currently suspending gameplay. */
+  isPaused(): boolean;
+  readonly input: InputApi;
+  readonly ui: HudApi;
+  readonly state: StateApi;
+  readonly impacts: ImpactApi;
+  readonly components: ComponentApi;
+  readonly events: EventApi;
+  readonly pools: PoolApi;
+  readonly inventory: InventoryApi;
+  readonly abilities: AbilityApi;
+  /** Small string preferences independent of save slots. Tests and replays use memory. */
+  readonly settings: {
+    get(key: string): string | null;
+    set(key: string, value: string): boolean;
+  };
+  readonly debug: DebugApi;
+
+  getEntity(name: string): EntityState | null;
+  listEntities(): EntityState[];
+  findByTag(tag: string): EntityState[];
+
+  setPosition(name: string, x: number, y: number, z?: number): boolean;
+  setRotation(name: string, rxDeg: number, ryDeg: number, rzDeg: number): boolean;
+  setScale(name: string, sx: number, sy: number, sz: number): boolean;
+  setColor(name: string, r: number, g: number, b: number, a?: number): boolean;
+  setEmissive(name: string, r: number, g: number, b: number): boolean;
+  setVelocity(name: string, x: number, y: number, z?: number): boolean;
+  applyImpulse(name: string, x: number, y: number, z?: number): boolean;
+  setAngularVelocity(name: string, wx: number, wy: number, wz?: number): boolean;
+  applyAngularImpulse(name: string, tx: number, ty: number, tz?: number): boolean;
+  /** Request the camera before movement. Placement resolves after physics. */
+  orbitCamera(subject: string, input: OrbitCameraInput): OrbitView | null;
+  /** Call once per fixed tick for an unparented, kinematic 3D character. */
+  moveThirdPerson(name: string, input: ThirdPersonInput): ThirdPersonResult | null;
+  moveCharacter(
+    name: string,
+    dx: number,
+    dy: number,
+    dz?: number,
+    options?: CharacterMoveOptions,
+  ): CharacterMoveResult | null;
+
+  spawnEntity(spec: SpawnEntitySpec): boolean;
+  despawnEntity(name: string): boolean;
+  setParent(child: string, parent: string | null, bone?: string): boolean;
+
+  setCamera(
+    position: [number, number, number],
+    target: [number, number, number],
+    orthoHeight?: number,
+  ): void;
+  shakeCamera(intensity: number, duration: number): void;
+  setPostProcess(spec: PostProcessSpec): void;
+  cameraRay(normX: number, normY: number, aspect?: number): Ray;
+
+  playSound(clip: string, volume?: number, pitch?: number): void;
+  playSoundAt(
+    clip: string,
+    position: [number, number, number],
+    volume?: number,
+    pitch?: number,
+    maxDistance?: number,
+    /** Full-volume radius. Values outside [0, maxDistance) use 0. */
+    radius?: number,
+  ): void;
+  /** Replaces music immediately. Omitted, non-positive and non-finite fades are instant. */
+  playMusic(clip: string, volume?: number, looping?: boolean, pitch?: number, fadeInSeconds?: number): void;
+  /** Fade from the current gain. Omitted, non-positive and non-finite fades are instant. */
+  stopMusic(fadeOutSeconds?: number): void;
+  setAudioBusVolume(bus: AudioBus, volume: number): boolean;
+  getAudioBusVolume(bus: AudioBus): number;
+  /** Native. Prepare one declared scene and its scripts on a worker. Activate with loadScene. */
+  preloadScene(relativePath: string): boolean;
+  /** Native. Carry a scene-defined root and its components across same-mode scene changes. */
+  setPersistent(name: string, enabled: boolean): boolean;
+  /** Queue a transition at the end of this tick. Wait for a matching preload if necessary. */
+  loadScene(relativePath: string): boolean;
+  /** Protects unreadable, incompatible and future-format slots from overwrite. Tests and replays use memory. */
+  saveSlot(slot: string): boolean;
+  /** Register saved inventory owners first. A failed native load preserves current progress. */
+  loadSlot(slot: string): boolean;
+  /** Loads once. Initialize new progress only for a missing slot. */
+  loadSlotStatus(slot: string): "loaded" | "missing" | "invalid" | "unavailable";
+  /** Name of the active machine state at the last completed tick, or null for manual playback. */
+  animationState(name: string): string | null;
+  /** Replace native motion tracks, or pass null to disable. */
+  setAnimationMotion(name: string, spec: AnimationMotionSpec | null): boolean;
+  /** Detached events from the last animation step, in chronological order. */
+  animationEvents(name: string): (AnimationCue & { clip: string })[];
+  /** World-space movement applied during the last animation step, or null if disabled. */
+  rootMotion(name: string): [number, number, number] | null;
+  /** Update a declared input. Transitions run after onFixedUpdate. */
+  setAnimationParameter(name: string, key: string, value: boolean | number): boolean;
+  /** Supplying a clip takes over playback from the machine. */
+  setAnimation(name: string, spec: AnimationControlSpec): boolean;
+  /** Native 3D. Replace up to eight disjoint two-bone chains atomically. Pass [] to clear. */
+  setIK(name: string, chains: IKChain[]): boolean;
+  /** Replace a native mix, or pass null to show the underlying clip. */
+  setAnimationMix(name: string, mix: AnimationMix | null): boolean;
+  setAnimationBlendValue(name: string, value: number): boolean;
+  /** Layer index starts at zero. Weight ranges from zero to one. */
+  setAnimationLayerWeight(name: string, index: number, weight: number): boolean;
+  /** Native scenes support 64 named lights. Existing lights can still be updated at capacity. */
+  setLight(name: string, spec: PointLightSpec): boolean;
+  /** Replace the emitter configuration, or remove it with null. */
+  setEmitter(name: string, spec: ParticleEmitterDesc | null): boolean;
+  /** Replace the trail configuration and clear its recorded points, or remove it with null. */
+  setTrail(name: string, spec: TrailDesc | null): boolean;
+  spawnParticles(spec: ParticleBurstSpec): boolean;
+
+  raycast(
+    ox: number,
+    oy: number,
+    oz: number,
+    dx: number,
+    dy: number,
+    dz: number,
+    maxDistance: number,
+    /** 3D body to exclude, such as the shooter. */
+    exclude?: string,
+  ): RaycastHit | null;
+
+  /** Native 3D solid intersections, nearest first. Sensors are skipped. */
+  raycastAll(
+    ox: number, oy: number, oz: number,
+    dx: number, dy: number, dz: number,
+    maxDistance: number, exclude?: string,
+  ): RaySpan[];
+  /** Resolve a native 3D shot and apply point impulses to dynamic bodies. */
+  fireRound(spec: RoundSpec): RoundImpact[];
+  /** Closest matching visible entity, with names breaking distance ties. */
+  interactionTarget(actor: string, arc: TargetArc): string | null;
+  /** Starts one attack. Each target takes damage at most once per swing. */
+  startMelee(actor: string, spec: MeleeSpec): boolean;
+  combatState(name: string): CombatState | null;
+  setHealth(name: string, points: number): boolean;
+  /** Actual points removed, or null for invalid input or an entity without health. */
+  damage(name: string, amount: number): number | null;
+
+  /** Collider overlaps, sorted by distance to center then name. Includes sensors. */
+  overlapSphere(origin: [number, number, number], radius: number, options?: SpatialFilter): string[];
+  /** Visible centers within the inclusive cone. Occluders default to all solid layers. */
+  visionCone(origin: [number, number, number], direction: [number, number, number], radius: number,
+    halfAngleDeg: number, options?: SpatialFilter & { occluders?: number }): string[];
+  /** Cast to the named target. The layer filter selects possible blockers. */
+  hasLineOfSight(origin: [number, number, number], target: string, options?: SpatialFilter): boolean;
+
+  /** Take control of a solid root kinematic body after configuring navigation. */
+  configureNpc(name: string, spec: NpcSpec): boolean;
+  stopNpc(name: string): boolean;
+  npcState(name: string): NpcState | null;
+  /** Replace the walkable surface and stop all current routes on success. */
+  configureNavigation(surface: NavigationSurface): boolean;
+  /** Waypoints after start, including the projected destination. Null if unreachable. */
+  findPath(start: NavPoint, goal: NavPoint, radius?: number): NavPoint[] | null;
+  /** Follow a path with a kinematic body. Speed is in world units per second. */
+  setDestination(name: string, goal: NavPoint, options: { speed: number; radius: number }): boolean;
+  stopNavigation(name: string): boolean;
+  navigationStatus(name: string): "idle" | "moving" | "arrived" | "unreachable" | "blocked";
+
+  rand(): number;
+  log(message: string): void;
+  assert(condition: boolean, message: string): void;
+}
+
+export interface KardynScript {
+  onInit?(world: WorldApi): void;
+  onFixedUpdate?(world: WorldApi, dt: number): void;
+  /** After combat, physics, animation and collision callbacks on each unpaused tick. */
+  onAfterFixedUpdate?(world: WorldApi, dt: number): void;
+  onCollision?(world: WorldApi, event: CollisionEvent): void;
+}

@@ -30,9 +30,9 @@ test('Markdown links and included source files resolve locally', () => {
   }
 });
 test('example SDKs exactly match the pinned SDK', () => {
-  for (const { version, examples, sdkPath } of versions) {
+  for (const { version, examples, sdkPath, extraExamples = [] } of versions) {
     const sdk = readFileSync(`vendor/${version}/kardyn.d.ts`, 'utf8');
-    for (const dir of exampleNames) assert.equal(readFileSync(`${examples}/${dir}/sdk/kardyn.d.ts`, 'utf8'), sdk);
+    for (const dir of [...exampleNames, ...extraExamples]) assert.equal(readFileSync(`${examples}/${dir}/sdk/kardyn.d.ts`, 'utf8'), sdk);
     assert.equal(readFileSync(`site/public${sdkPath}/kardyn.d.ts`, 'utf8'), sdk);
     assert.equal(readFileSync(`site/public${sdkPath}/LICENSE.txt`, 'utf8'), readFileSync(`vendor/${version}/LICENSE`, 'utf8'));
   }

@@ -5,7 +5,7 @@ import { versions, latest, exampleNames } from './versions.mjs';
 const version = process.env.KARDYN_VERSION || latest;
 const release = versions.find(v => v.version === version);
 if (!release) throw new Error('Choose a documented KARDYN_VERSION');
-const { examples } = release;
+const { examples, extraExamples = [] } = release;
 const binary = process.env.KARDYN_BIN;
 if (!binary) throw new Error('Set KARDYN_BIN to an absolute path to the matching official executable.');
 const env = { ...process.env, KARDYN_TELEMETRY: '0' };
@@ -16,10 +16,10 @@ function run(args) {
 }
 if (run(['--version']).trim() !== `kardyn ${version.slice(1)}`) throw new Error('Wrong engine version');
 if (version !== 'v0.12.0') {
-  for (const name of exampleNames) run(['validate', `${examples}/${name}`, '--json']);
+  for (const name of [...exampleNames, ...extraExamples]) run(['validate', `${examples}/${name}`, '--json']);
 }
 mkdirSync('.verification', { recursive: true });
-for (const example of exampleNames) {
+for (const example of [...exampleNames, ...extraExamples]) {
   run(['test', '--headless', `${examples}/${example}/scene.toml`, '--ticks', '120']);
 }
 run(['test', '--headless', `${examples}/first-2d/scene.toml`, '--ticks', '120', '--replay', `${examples}/first-2d/replay.json`]);
