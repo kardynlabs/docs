@@ -1,0 +1,37 @@
+---
+title: Decal
+---
+
+# Decal
+
+v0.13.0 · [SDK source](https://github.com/kardynlabs/kardyn-engine/blob/v0.13.0/sdk/kardyn.d.ts#L217)
+
+## position
+
+```ts
+position: [number, number, number];
+```
+
+## normal
+
+```ts
+normal: [number, number, number];
+```
+
+## radius
+
+```ts
+radius: number;
+```
+
+## depth
+
+```ts
+depth: number;
+```
+
+## color
+
+```ts
+color: [number, number, number, number];
+```

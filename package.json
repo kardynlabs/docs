@@ -1,6 +1,6 @@
 {
   "name": "kardyn-developer-docs",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
     "dev": "npm run api && vitepress dev site",
     "api": "node scripts/generate-api.mjs",
     "build": "npm run api && vitepress build site",
-    "test": "npm run api && node --test scripts/*.test.mjs && tsc -p examples/first-2d && tsc -p examples/first-3d && tsc -p examples/systems",
+    "test": "npm run api && node --test scripts/*.test.mjs && node scripts/typecheck-examples.mjs",
     "test:engine": "node scripts/verify-engine.mjs",
     "test:build": "node scripts/check-build.mjs"
   },
