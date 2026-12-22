@@ -1,0 +1,49 @@
+[scene]
+name = "first-2d"
+mode = "2d"
+fixed_dt = 0.016666668
+gravity = [0.0, -9.81, 0.0]
+seed = 1
+background = [0.07, 0.09, 0.14, 1.0]
+default_ticks = 120
+
+[camera]
+position = [0.0, 1.0, 10.0]
+target = [0.0, 1.0, 0.0]
+ortho_height = 8.0
+
+[[scripts]]
+path = "script.ts"
+
+[[entities]]
+name = "floor"
+[entities.transform]
+position = [0.0, -1.5, 0.0]
+[entities.body]
+body_type = "static"
+friction = 0.5
+restitution = 0.6
+[entities.collider]
+shape = "plane"
+normal = [0.0, 1.0, 0.0]
+half_extent = 12.0
+[entities.render]
+primitive = "plane"
+color = [0.24, 0.30, 0.40, 1.0]
+
+[[entities]]
+name = "player"
+tags = ["player"]
+[entities.transform]
+position = [0.0, 2.5, 0.0]
+[entities.body]
+body_type = "dynamic"
+mass = 1.0
+friction = 0.3
+restitution = 0.65
+[entities.collider]
+shape = "circle"
+radius = 0.5
+[entities.render]
+primitive = "circle"
+color = [0.95, 0.42, 0.28, 1.0]

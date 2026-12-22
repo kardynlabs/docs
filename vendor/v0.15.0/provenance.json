@@ -1,0 +1,14 @@
+{
+  "tag": "v0.15.0",
+  "commit": "74955d7e3b03b7bf4285ad32e592794a3ee7fd5b",
+  "sha256": {
+    "sdk/kardyn.d.ts": "3bb0e14bc53723573c45c51be8cf77d05967726a82360af859f52b5113517692",
+    "LICENSE": "4c0c8dd5b578c90cce5890d1aeceaebadcd5fc877882a81ea24ec3bc9a64f885",
+    "examples/sanctuary-3d/caldera.toml": "0d1d591294e253b136a7549bbde95dc6b1de996c4f883adfba7aa1e20c8c2495",
+    "examples/sanctuary-3d/caldera.ts": "00314856142321af349c6ee101cfb4d50fc038df4052b9ce5d512cee48409844",
+    "examples/sanctuary-3d/assets/twilight_skybox.png": "946ea60b171fef8cf91af0696d7de5fb36b13267ab170942fe8c98a68fcffb43",
+    "examples/third-person-3d/impact.toml": "9f6f2c32ca3a71002f73b882254b276f9221c99c7918a0d6426ec6ea3fa96855",
+    "examples/third-person-3d/impact.ts": "8cd4d3cdbf30a5984bb2bc5732fe4e431693933fea9596f31331ca430ca27f2f",
+    "examples/third-person-3d/assets/courier.glb": "0824ca5716d72d22a3131954691adef08887eab2438569c7b5fa82a54e26b952"
+  }
+}

@@ -35,4 +35,15 @@ run(['package', `${examples}/first-2d/scene.toml`, '--verify', '--out', '.verifi
 run(['verify', '.verification/package']);
 run(['export', '--web', `${examples}/first-2d/scene.toml`, '--out', '.verification/web']);
 run(['export', '--native', `${examples}/first-2d/scene.toml`, '--out', '.verification/native']);
+
+if (version === 'v0.15.0') {
+  const report = JSON.parse(run(['bench', `${examples}/caldera/scene.toml`, '--ticks', '60', '--warmup', '1', '--samples', '3']));
+  if (report.schema_version !== 1 || !report.profiling?.simulation_ms || !report.memory) throw new Error('Missing v0.15.0 profiling sections');
+  writeFileSync('.verification/caldera-sim.json', JSON.stringify(report, null, 2));
+  rmSync('.verification/caldera-package', { recursive: true, force: true });
+  run(['package', `${examples}/caldera/scene.toml`, '--verify', '--out', '.verification/caldera-package']);
+  run(['verify', '.verification/caldera-package']);
+  run(['test', '--headless', '.verification/caldera-package/scene.toml', '--ticks', '120']);
+  writeFileSync('.verification/caldera-inspect.json', run(['inspect', `${examples}/caldera/scene.toml`, '--ticks', '60', '--physics-debug']));
+}
 console.log('Runtime, replay, package verification and export generation passed. No window, GPU, browser, mobile toolchain or deployment was used.');
