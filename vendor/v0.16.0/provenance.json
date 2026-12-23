@@ -1,0 +1,28 @@
+{
+  "tag": "v0.16.0",
+  "commit": "ac44c9bade5a754dead71e00540af71dae09fb4d",
+  "sha256": {
+    "sdk/kardyn.d.ts": "27bef12a24c393c44c56e0001fbe621ee26942365dc1b3979749212bcc2df0b7",
+    "LICENSE": "4c0c8dd5b578c90cce5890d1aeceaebadcd5fc877882a81ea24ec3bc9a64f885",
+    "examples/sanctuary-3d/caldera.toml": "0d1d591294e253b136a7549bbde95dc6b1de996c4f883adfba7aa1e20c8c2495",
+    "examples/sanctuary-3d/caldera.ts": "00314856142321af349c6ee101cfb4d50fc038df4052b9ce5d512cee48409844",
+    "examples/sanctuary-3d/assets/twilight_skybox.png": "946ea60b171fef8cf91af0696d7de5fb36b13267ab170942fe8c98a68fcffb43",
+    "examples/third-person-3d/impact.toml": "9f6f2c32ca3a71002f73b882254b276f9221c99c7918a0d6426ec6ea3fa96855",
+    "examples/third-person-3d/impact.ts": "8cd4d3cdbf30a5984bb2bc5732fe4e431693933fea9596f31331ca430ca27f2f",
+    "examples/third-person-3d/assets/courier.glb": "0824ca5716d72d22a3131954691adef08887eab2438569c7b5fa82a54e26b952",
+    "examples/soundcheck-2d/scene.toml": "72642294636d5736086f45708388d6b51c6c2259822fa49bd6a8b4aa23355aeb",
+    "examples/soundcheck-2d/script.ts": "85570f2b354289e9e0cc2bffab0b5e446d205da2d5993dd466839248d5f480db",
+    "examples/soundcheck-2d/replay.json": "e78b7dfa446f4016430e436c714a970454380e6c3277d14e8cc6af261a14e833",
+    "examples/soundcheck-2d/profile.toml": "78ec634a5e5cab17ef5270e017ebd0bb38022d8535b3308797d2a4ec521ca57c",
+    "examples/soundcheck-2d/profile.ts": "425c2c1075b50a530149ebdf8d946a2722b383f4a266a9aac6c6d6d4a96921a7",
+    "examples/soundcheck-2d/profile.json": "fe67aad61bbfdf3f63605c69b11f7608c5e6ba079d5b11e8d99b969573d2bd14",
+    "docs/v0.16.0.md": "922fa4d754b145185ab868dd8487b89751d729f65d8b7c3fbc6c3a9d5cd5dbe8",
+    "docs/top-down-2d.md": "a935d61ea0f5ae02c5fd1e9e16ddc95703dbc2a993ce97aa0b96aebf7af1df6e",
+    "docs/menu-controls.md": "021c71df6504061eb209e93fc3408200f7d6dfa41cf0b55dc9571f05ae2004d7",
+    "docs/input-profiles.md": "c54115b47d6a5d22959e7321c8d52fafe5ad16a43cdc1c5bcc4c9816265c2f17",
+    "docs/audio-mixing.md": "0fddb28f83fe56738b36dcc1e079fa67d0d702030bce2cb37286758b67664b53",
+    "docs/audio-streaming.md": "57394b2918943dcfa64f6ad94898dab0396f073cc949a0b89b0a76cfe75351ca",
+    "docs/text-input.md": "97520f986a33b1691d89f7bf77288c3e6226325199825be638fbe1dfb9eb35a7",
+    "docs/localization.md": "837d7c77ecc82e7df07aa39cd6bfb59f1edf05c67edd9799882865b62c173c6a"
+  }
+}

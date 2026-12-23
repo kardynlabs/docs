@@ -1,13 +1,14 @@
 # Documentation versions
 
-The default entry point documents **Kardyn v0.15.0**. Guides and reference pages stay under their release paths. The root is an entry point, not an unversioned API contract.
+The default entry point documents **Kardyn v0.16.0**. Guides and reference pages stay under their release paths. The root is an entry point, not an unversioned API contract.
 
+- [v0.16.0](./v0.16.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.16.0)
 - [v0.15.0](./v0.15.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.15.0)
 - [v0.14.0](./v0.14.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.14.0)
 - [v0.13.0](./v0.13.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.13.0)
 - [v0.12.0](./v0.12.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.12.0)
 
-Only these verified releases are included. Main-branch features may differ. Match the SDK, executable and examples to one release. Pin installation explicitly. Before upgrading, read [save compatibility](./v0.15.0/guides/save-compatibility).
+Only these verified releases are included. Main-branch features may differ. Match the SDK, executable and examples to one release. Pin installation explicitly. Before upgrading, read [the upgrade guide](./v0.16.0/guides/upgrade) and [save compatibility](./v0.16.0/guides/save-compatibility).
 
 The sidebar follows the version of the current page. The version menu opens each release's overview. Search covers all documented versions; check the path before using a result. The original `/sdk/kardyn.d.ts` download remains pinned to v0.12.0; newer downloads include their version in the path.
 

@@ -36,9 +36,21 @@ run(['verify', '.verification/package']);
 run(['export', '--web', `${examples}/first-2d/scene.toml`, '--out', '.verification/web']);
 run(['export', '--native', `${examples}/first-2d/scene.toml`, '--out', '.verification/native']);
 
-if (version === 'v0.15.0') {
+if (extraExamples.includes('soundcheck-2d')) {
+  for (const [scene, replay, ticks, expected] of [
+    ['relay-garden/scene', 'relay-garden/replay', 120, 'Score: 2'],
+    ['soundcheck-2d/scene', 'soundcheck-2d/replay', 120, 'Master'],
+    ['soundcheck-2d/profile', 'soundcheck-2d/profile', 90, 'Hola, Renée'],
+  ]) {
+    const args = [`${examples}/${scene}.toml`, '--ticks', String(ticks), '--replay', `${examples}/${replay}.json`];
+    run(['test', '--headless', ...args]);
+    const snapshot = JSON.parse(run(['inspect', ...args]));
+    if (!snapshot.hud.some(item => item.text === expected)) throw new Error(`Missing ${expected} in ${scene}`);
+  }
+}
+if (extraExamples.includes('caldera')) {
   const report = JSON.parse(run(['bench', `${examples}/caldera/scene.toml`, '--ticks', '60', '--warmup', '1', '--samples', '3']));
-  if (report.schema_version !== 1 || !report.profiling?.simulation_ms || !report.memory) throw new Error('Missing v0.15.0 profiling sections');
+  if (report.schema_version !== 1 || !report.profiling?.simulation_ms || !report.memory) throw new Error('Missing profiling sections');
   writeFileSync('.verification/caldera-sim.json', JSON.stringify(report, null, 2));
   rmSync('.verification/caldera-package', { recursive: true, force: true });
   run(['package', `${examples}/caldera/scene.toml`, '--verify', '--out', '.verification/caldera-package']);

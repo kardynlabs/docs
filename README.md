@@ -1,6 +1,6 @@
 # Kardyn developer documentation
 
-Standalone static documentation for **Kardyn v0.15.0, v0.14.0, v0.13.0 and v0.12.0**, with editable Markdown guides, local full-text search, and a reference generated from the official SDK.
+Standalone static documentation for **Kardyn v0.16.0, v0.15.0, v0.14.0, v0.13.0 and v0.12.0**, with editable Markdown guides, local full-text search, and a reference generated from the official SDK.
 
 ## GitHub Pages
 
@@ -47,21 +47,21 @@ The theme uses system fonts, graphite surfaces and mint/teal accents with light 
 
 ## Validate gameplay with the official engine
 
-Ordinary build and test commands require no engine. To separately run the gameplay and export checks, provide the matching v0.15.0 executable yourself:
+Ordinary build and test commands require no engine. To separately run the gameplay and export checks, provide the matching v0.16.0 executable yourself:
 
 ```sh
-KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.15.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
+KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.16.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
 ```
 
-Set `KARDYN_VERSION=v0.14.0`, `KARDYN_VERSION=v0.13.0` or `KARDYN_VERSION=v0.12.0` to verify earlier examples with the matching executable. The script rejects mismatched versions and sets `KARDYN_TELEMETRY=0`. For v0.15.0 it validates the project graphs, runs six projects including Caldera, checks replay acceptance and rejection, verifies packages, and generates native/web export artifacts. It also checks a simulation benchmark's profiling sections, inspects the physics overlay, and packages and reruns Caldera. Evidence is written under ignored `.verification/`. No window, browser or deployment is used. Strict TypeScript checking runs in `npm test`.
+Set `KARDYN_VERSION=v0.15.0`, `KARDYN_VERSION=v0.14.0`, `KARDYN_VERSION=v0.13.0` or `KARDYN_VERSION=v0.12.0` to verify earlier examples with the matching executable. The script rejects mismatched versions and sets `KARDYN_TELEMETRY=0`. For v0.16.0 it validates the project graphs, runs eight projects including Relay Garden and Soundcheck, checks replay acceptance and rejection, verifies packages, and generates native/web export artifacts. It also checks a simulation benchmark's profiling sections, inspects the physics overlay, and packages and reruns Caldera. Evidence is written under ignored `.verification/`. No window, browser or deployment is used. Strict TypeScript checking runs in `npm test`.
 
 ## Maintain the API and release history
 
-The v0.15.0 SDK, license, Caldera and impact lab material are sourced from tag `v0.15.0`, commit `74955d7e3b03b7bf4285ad32e592794a3ee7fd5b`. Tagged source fingerprints are recorded in `vendor/v0.15.0/provenance.json` and checked by static tests. The SDK, license and example files match the signed Linux archive. The Windows package uses CRLF line endings for text files. Its binary assets match byte for byte.
+The v0.16.0 SDK, license, Soundcheck scenes and native guides come from tag `v0.16.0` at commit `ac44c9bade5a754dead71e00540af71dae09fb4d`. The verified Linux archive supplied the files and the CLI used to generate Relay Garden. See `vendor/v0.16.0/provenance.json` for upstream hashes. Guide links point to the versioned site or the tagged source. Soundcheck uses a local SDK import.
 
-The new guides cover terrain, panorama reflection limits, particle profiles, desktop quality, asset streaming and CPU/GPU/memory profiling. The installer at this tag still defaults to v0.13.0: pin both its URL and `KARDYN_VERSION=v0.15.0`. Initialization staging began in v0.14.0 and remains per file, not an atomic batch.
+The new guides cover native audio mixing, WAV streaming, settings menus, input profiles, localization and text input. The installer at the v0.16.0 tag defaults to v0.15.0. Pin its URL and set `KARDYN_VERSION=v0.16.0`.
 
-The version registry is `scripts/versions.mjs`, newest first. It supplies API generation, navigation, example type checks, SDK/license downloads and engine verification. Each API index includes its SDK digest and pinned source links. New SDK downloads use `/sdk/v0.15.0/`; prior versioned downloads and the original v0.12.0 `/sdk/` remain unchanged.
+The version registry is `scripts/versions.mjs`, newest first. It supplies API generation, navigation, example type checks, SDK/license downloads and engine verification. Each API index includes its SDK digest and pinned source links. New SDK downloads use `/sdk/v0.16.0/`; prior versioned downloads and the original v0.12.0 `/sdk/` remain unchanged.
 
 Caldera copies the tagged scene, script and panorama; the impact lab copies the tagged scene, script and courier mesh. Only scene/script entry names and SDK imports are adjusted. The initialization example checks reads after writes and preference bounds in memory, not disk rollback or crash safety.
 
@@ -69,4 +69,4 @@ To add a version, copy its exact SDK and license, add reviewed guides and exampl
 
 Builds remain standalone after dependency installation. Local link checks do not crawl external source links. Engine checks verify simulation and generated artifacts, not GPU appearance, browser behavior or mobile toolchains.
 
-Sources: [v0.15.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.15.0), [release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.15.0).
+Sources: [v0.16.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.16.0), [release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.16.0).

@@ -1,0 +1,37 @@
+---
+title: KardynScript
+---
+
+# KardynScript
+
+v0.16.0 · [SDK source](https://github.com/kardynlabs/kardyn-engine/blob/v0.16.0/sdk/kardyn.d.ts#L1012)
+
+## onInit
+
+```ts
+onInit?(world: WorldApi): void;
+```
+
+## onFixedUpdate
+
+```ts
+onFixedUpdate?(world: WorldApi, dt: number): void;
+```
+
+## onAfterFixedUpdate
+
+After combat, physics, animation and collision callbacks on each unpaused tick.
+
+```ts
+onAfterFixedUpdate?(world: WorldApi, dt: number): void;
+```
+
+## onCollision
+
+```ts
+onCollision?(world: WorldApi, event: CollisionEvent): void;
+```
+
+## Related types
+
+[CollisionEvent](./CollisionEvent) · [WorldApi](./WorldApi)
