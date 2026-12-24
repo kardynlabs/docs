@@ -1,6 +1,6 @@
 # Kardyn developer documentation
 
-Standalone developer documentation for Kardyn. **v0.19.0** is the current release. The site includes versioned Markdown guides, local full-text search and an API reference generated from each release's SDK.
+Standalone developer documentation for Kardyn. **v0.20.0** is the current release. The site includes versioned Markdown guides, local full-text search and an API reference generated from each release's SDK.
 
 ## GitHub Pages
 
@@ -36,6 +36,7 @@ No server is needed to build or validate output. `test:build` parses the output 
 ## Content layout
 
 - `site/guide/browser-preview.md` links older bookmarks to the versioned browser guide.
+- `site/v0.20.0/` contains the released guides and API pinned to the published tag.
 - `site/v0.19.0/` contains the released guides and API pinned to the published tag.
 - `site/v0.18.0/`: released guides and API, pinned to the published v0.18.0 tag.
 - `site/<version>/guides/`: human-editable Markdown guides.
@@ -50,31 +51,33 @@ The theme uses system fonts, graphite surfaces and mint/teal accents with light 
 
 ## Validate gameplay with the official engine
 
-Use the official v0.19.0 executable to run the gameplay and export checks.
+Use the official v0.20.0 executable to run the gameplay and export checks.
 
 ```sh
-KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.19.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
+KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.20.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
 ```
 
-Set `KARDYN_VERSION` and `KARDYN_BIN` to a matching earlier release to verify its examples. For v0.19.0 the script validates the project graphs, runs nine headless projects, checks replay acceptance and rejection, verifies packages and generates native and web export artifacts. It also checks Caldera's simulation profiling sections and physics overlay, then packages and reruns the scene. Evidence goes under `.verification/`. Strict TypeScript checking runs in `npm test`.
+Set `KARDYN_VERSION` and `KARDYN_BIN` to a matching earlier release to verify its examples. For v0.20.0 the script validates the project graphs, runs ten headless projects, checks replay acceptance and rejection, verifies packages and generates native and web export artifacts. It also checks Caldera's simulation profiling sections and physics overlay, then packages and reruns the scene. Evidence goes under `.verification/`. Strict TypeScript checking runs in `npm test`.
 
 ## Maintain the API and release history
+
+The v0.20.0 SDK, license and copied fixtures are pinned to engine commit `b56e508745fc6e2a390b16de73ed9be237a8d3d4`. See `vendor/v0.20.0/provenance.json` for source hashes and publication metadata.
 
 The v0.19.0 SDK, license and copied fixtures are pinned to engine commit `882fc604932821fa792c59895e0cc4b8bf58dca7`. See `vendor/v0.19.0/provenance.json` for source hashes and publication metadata.
 
 The v0.18.0 SDK, license and copied fixtures are pinned to engine commit `1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2`. See `vendor/v0.18.0/provenance.json` for the upstream SHA-256 digests, local fixture adjustments and publication metadata. The v0.17.0 snapshot has its own provenance in `vendor/v0.17.0/provenance.json`.
 
-The version registry in `scripts/versions.mjs` drives API generation, navigation, example checks and SDK downloads. Each API index includes its SDK digest and pinned source links. Download the current SDK from `/sdk/v0.19.0/`.
+The version registry in `scripts/versions.mjs` drives API generation, navigation, example checks and SDK downloads. Each API index includes its SDK digest and pinned source links. Download the current SDK from `/sdk/v0.20.0/`.
 
-## Refresh the v0.19.0 release snapshot
+## Refresh the v0.20.0 release snapshot
 
-The v0.19.0 engine checks also compare a freshly initialized Relay Garden with the docs fixture, run its exported native executable and exercise both failed and successful forced web replacements.
+The v0.20.0 engine checks also verify Signal Drift (`validate --affected-by shared.ts`, 420-tick replay reaching `SIGNAL LOCKED`, verified bundle, native executable replay and web export) alongside Relay Garden's starter and safe web replacement checks.
 
-With the verified engine tag in the sibling checkout and the published GitHub REST release response saved locally, use the checked-in release script. It reads the SDK, license, source guides and fixtures from the tag and updates the release provenance. The `--check` invocation validates inputs before writing.
+With the verified engine tag in the sibling checkout and the published GitHub REST release response saved locally, use the checked-in release script. It validates the exact 15-asset release layout, reads the SDK, license, source guides and fixtures from the tag, and updates the release provenance. The `--check` invocation validates inputs before writing.
 
 ```sh
-node scripts/release-v019.mjs --release-json /absolute/path/to/published-release.json --check
-node scripts/release-v019.mjs --release-json /absolute/path/to/published-release.json
+node scripts/release-v020.mjs --release-json /absolute/path/to/published-release.json --check
+node scripts/release-v020.mjs --release-json /absolute/path/to/published-release.json
 npm test
 DOCS_BASE=/ npm run build
 DOCS_BASE=/ npm run test:build
@@ -86,4 +89,4 @@ Run the engine checks above with the matching binary. Build and check the landin
 
 To add a version, copy its exact SDK and license, add reviewed guides and examples, register it, then run `npm test`, root and `DOCS_BASE=/docs/` builds/link checks, and `test:engine` with its matching executable. Compare published packages before publishing the docs. Preserve all prior pages, snapshots and examples.
 
-[v0.19.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.19.0) · [v0.19.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.19.0)
+[v0.20.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.20.0) · [v0.20.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.20.0)

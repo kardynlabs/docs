@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import ts from 'typescript';
-import { documentedVersions as versions, exampleNames, latest } from './versions.mjs';
+import { documentedVersions, versions, exampleNames, latest } from './versions.mjs';
 function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name.startsWith('.') ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]); }
 test('every public SDK declaration and member has a searchable API heading', () => {
-  for (const { version } of versions) {
+  for (const { version } of documentedVersions) {
     const source = ts.createSourceFile('sdk.ts', readFileSync(`vendor/${version}/kardyn.d.ts`, 'utf8'), ts.ScriptTarget.Latest, true);
     for (const node of source.statements) {
       if (!ts.isInterfaceDeclaration(node) && !ts.isTypeAliasDeclaration(node)) continue;
@@ -30,7 +30,7 @@ test('Markdown links and included source files resolve locally', () => {
   }
 });
 test('example SDKs exactly match the pinned SDK', () => {
-  for (const { version, examples, sdkPath, extraExamples = [] } of versions) {
+  for (const { version, examples, sdkPath, extraExamples = [] } of documentedVersions) {
     const sdk = readFileSync(`vendor/${version}/kardyn.d.ts`, 'utf8');
     for (const dir of [...exampleNames, ...extraExamples]) assert.equal(readFileSync(`${examples}/${dir}/sdk/kardyn.d.ts`, 'utf8'), sdk);
     assert.equal(readFileSync(`site/public${sdkPath}/kardyn.d.ts`, 'utf8'), sdk);
@@ -42,7 +42,7 @@ test('Relay Garden workflow follows publication status and links to the versione
   const route = '/guide/workflow-preview';
   const preview = readFileSync(`site${route}.md`, 'utf8');
   const released = JSON.parse(readFileSync('vendor/v0.19.0/provenance.json', 'utf8')).status === 'released';
-  assert.equal(latest, released ? 'v0.19.0' : 'v0.18.0');
+  assert.equal(versions.some(v => v.version === 'v0.19.0'), released);
   for (const slug of ['upgrade', 'top-down-2d']) assert.ok(preview.includes(`](/v0.19.0/guides/${slug})`));
   for (const page of ['site/index.md', 'site/versions.md']) {
     assert.equal(readFileSync(page, 'utf8').includes(`](${route})`), !released, page);
@@ -55,4 +55,21 @@ test('Relay Garden workflow follows publication status and links to the versione
   assert.doesNotMatch(preview, /https?:\/\/[^\s)]*v0\.19\.0|KARDYN_VERSION=v0\.19\.0/);
   assert.match(preview, /--replay relay-garden\/replay\.json/);
   assert.match(preview, /Score: 2/);
+});
+
+test('v0.20.0 preview follows publication status and links to the versioned guides', () => {
+  const route = '/guide/v020-preview';
+  const preview = readFileSync(`site${route}.md`, 'utf8');
+  const released = JSON.parse(readFileSync('vendor/v0.20.0/provenance.json', 'utf8')).status === 'released';
+  assert.equal(latest, released ? 'v0.20.0' : 'v0.19.0');
+  for (const slug of ['upgrade', 'signal-drift', 'browser']) assert.ok(preview.includes(`](/v0.20.0/guides/${slug})`));
+  for (const page of ['site/index.md', 'site/versions.md']) {
+    assert.equal(readFileSync(page, 'utf8').includes(`](${route})`), !released, page);
+  }
+  if (released) {
+    assert.doesNotMatch(preview, /in development|unreleased|preview/i);
+    return;
+  }
+  assert.match(preview, /^# [^\n]+\n\n\*\*In development for v0\.20\.0\*\*/);
+  assert.doesNotMatch(preview, /(?:https?:\/\/|\/releases\/download\/)[^\s)]*v0\.20\.0|KARDYN_VERSION=v0\.20\.0/i);
 });

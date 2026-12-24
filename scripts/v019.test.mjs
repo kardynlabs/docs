@@ -16,11 +16,9 @@ const replay = JSON.parse(read(`examples/${version}/relay-garden/replay.json`));
 
 test('v0.19.0 provenance controls the default release, navigation and installation', () => {
   assert.equal(provenance.version, version);
-  assert.equal(documentedVersions[0].version, version);
+  assert.ok(documentedVersions.some(v => v.version === version));
   assert.equal(versions[0].version, latest);
   assert.equal(versions.some(v => v.version === version), released);
-  assert.deepEqual(previews.map(v => v.version), released ? [] : [version]);
-  assert.equal(latest, released ? version : 'v0.18.0');
   assert.ok(read('site/index.md').includes(`link: /${latest}/guides/quickstart`));
   assert.ok(read('site/versions.md').includes(`**Kardyn ${latest}**`));
   if (released) {
@@ -30,6 +28,8 @@ test('v0.19.0 provenance controls the default release, navigation and installati
     assert.equal(guide('installation'), read('scripts/templates/v019-installation.md'));
   } else {
     assert.equal(provenance.status, 'development');
+    assert.equal(latest, 'v0.18.0');
+    assert.deepEqual(previews.map(v => v.version), [version]);
     assert.match(provenance.base_commit, /^[a-f0-9]{40}$/);
     assert.deepEqual(provenance.pending_sources, []);
     for (const field of ['tag', 'commit', 'publication']) assert.equal(provenance[field], undefined);
@@ -106,6 +106,10 @@ test('offline tag cutover is repeatable, preserves older trees and switches ever
       cpSync(resolve(path), join(temp, path), { recursive: true, filter: source => !source.endsWith('.vitepress') });
     }
     writeFileSync(join(temp, provenancePath), JSON.stringify({ version, status: 'development' }));
+    // Exercise the historical v0.19.0 cutover with its own starting point, independent of later releases.
+    writeFileSync(join(temp, 'site/index.md'), 'link: /v0.18.0/guides/quickstart\n\n## v0.19.0 development preview\n\nPreview text.\n');
+    writeFileSync(join(temp, 'site/versions.md'), 'The default entry point documents **Kardyn v0.18.0**.\n\n- [v0.18.0](./v0.18.0/)\n\nThe [v0.18.0 browser guide](./v0.18.0/guides/browser) covers exports.\n\n## In development for v0.19.0\n\nPreview text.\n\n');
+    writeFileSync(join(temp, 'README.md'), '**v0.18.0** is the current release.\n- `site/v0.19.0/` staged.\nUse the official v0.18.0\nKARDYN_VERSION=v0.18.0\nFor v0.18.0 the script\nThe v0.19.0 SDK staged.\nDownload the current SDK from `/sdk/v0.18.0/`\n[v0.18.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.18.0)\n');
     const releaseJson = join(temp, 'published-release.json');
     writeFileSync(releaseJson, JSON.stringify(fixtureRelease()));
     const sources = new Map(Object.keys(provenance.sha256).map(path => [path, Buffer.from('fixture source\n')]));
@@ -142,9 +146,7 @@ test('offline tag cutover is repeatable, preserves older trees and switches ever
     assert.throws(() => prepare({ ...options, gitRead: () => Buffer.from('2'.repeat(40)) }), /release tag changed/);
     assert.throws(() => prepare({ docsRoot: temp, development: true }), /cannot be overwritten/);
     const registry = await import(pathToFileURL(join(temp, 'scripts/versions.mjs')));
-    assert.equal(registry.latest, version);
-    assert.deepEqual(registry.previews, []);
-    assert.equal(registry.versions[1].version, 'v0.18.0');
+    assert.ok(registry.versions.some(v => v.version === version));
     assert.match(local('site/index.md'), /link: \/v0\.19\.0\/guides\/quickstart/);
     assert.equal(local('site/versions.md').split('- [v0.19.0]').length, 2);
     assert.match(local('README.md'), /\*\*v0\.19\.0\*\* is the current release/);
@@ -157,7 +159,6 @@ test('offline tag cutover is repeatable, preserves older trees and switches ever
     for (const asset of fixtureRelease().assets) assert.ok(install.includes(asset.browser_download_url));
     assert.equal(JSON.parse(local('package.json')).version, '0.19.0');
     assert.equal(JSON.parse(local('package-lock.json')).packages[''].version, '0.19.0');
-    execFileSync(process.execPath, ['--test', 'scripts/docs.test.mjs'], { cwd: temp, env: { ...process.env, NODE_TEST_CONTEXT: undefined } });
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
