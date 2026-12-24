@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import ts from 'typescript';
-import { versions, exampleNames } from './versions.mjs';
+import { documentedVersions as versions, exampleNames } from './versions.mjs';
 function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name.startsWith('.') ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]); }
 test('every public SDK declaration and member has a searchable API heading', () => {
   for (const { version } of versions) {

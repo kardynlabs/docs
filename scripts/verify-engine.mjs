@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
-import { versions, latest, exampleNames } from './versions.mjs';
+import { documentedVersions as versions, latest, exampleNames } from './versions.mjs';
 const version = process.env.KARDYN_VERSION || latest;
 const release = versions.find(v => v.version === version);
 if (!release) throw new Error('Choose a documented KARDYN_VERSION');

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kardyn": {
+      "command": "kardyn",
+      "args": ["mcp"]
+    }
+  }
+}

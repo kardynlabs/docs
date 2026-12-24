@@ -1,0 +1,7 @@
+[scene]
+name = "initialization"
+mode = "2d"
+default_ticks = 2
+
+[[scripts]]
+path = "script.ts"

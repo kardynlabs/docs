@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitepress';
 import { readdirSync } from 'node:fs';
-import { versions } from '../../scripts/versions.mjs';
+import { versions, documentedVersions, previews } from '../../scripts/versions.mjs';
 const base = process.env.DOCS_BASE || '/';
 if (!base.startsWith('/') || !base.endsWith('/')) throw new Error('DOCS_BASE must start and end with /');
-const sidebar = Object.fromEntries(versions.map(({ version, guides }) => {
+const sidebar = Object.fromEntries(documentedVersions.map(({ version, guides }) => {
   const prefix = `/${version}`;
   return [prefix + '/', [
     { text: `START BUILDING · ${version}`, items: [
@@ -32,6 +32,7 @@ export default defineConfig({
       { text: 'Learn', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
       { text: 'API', items: versions.map(({ version }) => ({ text: version, link: `/${version}/api/` })) },
       { text: 'Versions', items: [...versions.map(({ version }) => ({ text: version, link: `/${version}/` })), { text: 'Version policy', link: '/versions' }] },
+      ...(previews.length ? [{ text: 'v0.18.0 (development)', link: '/v0.18.0/guides/browser' }, { text: 'Browser preview (dev)', link: '/guide/browser-preview' }] : []),
       { text: 'Source', items: versions.map(({ version }) => ({ text: version, link: `https://github.com/kardynlabs/kardyn-engine/tree/${version}` })) }
     ],
     search: { provider: 'local', options: { detailedView: true } },
