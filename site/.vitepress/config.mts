@@ -32,7 +32,7 @@ export default defineConfig({
       { text: 'Learn', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
       { text: 'API', items: versions.map(({ version }) => ({ text: version, link: `/${version}/api/` })) },
       { text: 'Versions', items: [...versions.map(({ version }) => ({ text: version, link: `/${version}/` })), { text: 'Version policy', link: '/versions' }] },
-      ...(previews.length ? [{ text: 'v0.18.0 (development)', link: '/v0.18.0/guides/browser' }, { text: 'Browser preview (dev)', link: '/guide/browser-preview' }] : []),
+      ...previews.map(({ version }) => ({ text: `${version} workflow preview`, link: '/guide/workflow-preview' })),
       { text: 'Source', items: versions.map(({ version }) => ({ text: version, link: `https://github.com/kardynlabs/kardyn-engine/tree/${version}` })) }
     ],
     search: { provider: 'local', options: { detailedView: true } },

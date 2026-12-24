@@ -19,7 +19,7 @@ test('v0.18.0 snapshot is honest about development or tag-backed provenance', ()
     assert.equal(provenance.tag, version);
     assert.match(provenance.commit, /^[a-f0-9]{40}$/);
     assert.equal(provenance.publication.tag, version);
-    assert.equal(latest, version);
+    assert.ok(versions.some(v => v.version === version));
   } else {
     assert.equal(provenance.status, 'development');
     assert.equal(provenance.tag, undefined);
@@ -80,6 +80,8 @@ test('tag cutover reads Git objects, keeps prior trees and is repeatable', () =>
   try {
     for (const path of ['site', 'scripts/templates', 'vendor', 'examples', 'README.md', 'package.json', 'package-lock.json']) cpSync(resolve(path), join(temp, path), { recursive: true, filter: source => !source.includes('/.vitepress/') });
     writeFileSync(join(temp, 'vendor/v0.18.0/provenance.json'), JSON.stringify({ version, status: 'development' }));
+    // Exercise the historical cutover with its own starting point, independent of the live home page.
+    writeFileSync(join(temp, 'site/index.md'), 'link: /v0.17.0/guides/quickstart\n');
     const releaseJson = join(temp, 'published-release.json');
     writeFileSync(releaseJson, JSON.stringify(fixtureRelease()));
     const oldGuide = read('site/v0.17.0/guides/exports.md');

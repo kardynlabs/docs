@@ -1,23 +1,22 @@
 import ts from 'typescript';
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { documentedVersions } from './versions.mjs';
-import { previewNotice } from './release-v018.mjs';
+export function developmentNotice(version, latest) {
+  return `::: warning In development\nThis ${version} page describes an unreleased development snapshot. Use [${latest}](/${latest}/) for the latest published engine. Source links follow development and can change.\n:::\n\n`;
+}
 
-for (const { version, sdkPath, status } of documentedVersions) {
+export function renderApi({ version, sdkPath, status }, source, license, previewNotice) {
+  const pages = new Map();
   const development = status === 'development';
   const notice = development ? previewNotice.trim() : '';
   const sourceRef = development ? 'main' : version;
-  const source = readFileSync(`vendor/${version}/kardyn.d.ts`, 'utf8');
   const file = ts.createSourceFile('kardyn.d.ts', source, ts.ScriptTarget.Latest, true);
   const dir = `site/${version}/api`;
-  mkdirSync(dir, { recursive: true });
   const declarations = file.statements.filter(n => ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n));
   const names = declarations.map(n => n.name.text);
-  for (const name of readdirSync(dir)) {
-    if (name.endsWith(".md") && name !== "index.md" && !names.includes(name.slice(0, -3))) unlinkSync(`${dir}/${name}`);
-  }
   function description(node) {
     return (node.jsDoc || []).map(d => typeof d.comment === 'string' ? d.comment : d.comment?.map(p => p.text).join('') || '').join('\n\n');
   }
@@ -37,11 +36,29 @@ for (const { version, sdkPath, status } of documentedVersions) {
       }
     } else lines.push('```ts\n' + node.getText(file) + '\n```');
     if (links) lines.push('## Related types', links);
-    writeFileSync(`${dir}/${name}.md`, lines.filter(Boolean).join('\n\n') + '\n');
+    pages.set(`${dir}/${name}.md`, lines.filter(Boolean).join('\n\n') + '\n');
   }
-  writeFileSync(`${dir}/index.md`, `# TypeScript API\n\n${notice ? notice + '\n\n' : ''}The complete public declarations from the ${development ? 'development' : 'pinned'} ${version} SDK: ${names.length} interfaces and type aliases. Use search (Ctrl/Cmd+K) for a type or method, or start with [WorldApi](./WorldApi) and [KardynScript](./KardynScript).\n\nThese types describe the scripting contract; they do not guarantee every host implements every operation. Check [export support](../guides/exports). Missing entities commonly return null or false.\n\n${development ? 'Development source can change.' : `[Original SDK](https://github.com/kardynlabs/kardyn-engine/blob/${sourceRef}/sdk/kardyn.d.ts)`} · [Download local declaration](${sdkPath}/kardyn.d.ts) · [SDK license](${sdkPath}/LICENSE.txt)\n\n${names.includes('NetworkApi') ? 'For host-staged multiplayer input, see [NetworkApi](./NetworkApi) and the [hosted script session guide](../guides/network-scripting). Ordinary CLI scenes start offline.\n\n' : ''}${names.map(n => `- [${n}](./${n})`).join('\n')}\n\n## Provenance\n\nSHA-256 of the vendored declaration:\n\n\`\`\`text\n${digest}\n\`\`\`\n\nPages are rebuilt by \`npm run api\` using the TypeScript parser. Edit the SDK snapshot only when deliberately updating the documented release; see the repository README for the update procedure.\n`);
-  mkdirSync(`site/public${sdkPath}`, { recursive: true });
-  writeFileSync(`site/public${sdkPath}/kardyn.d.ts`, source);
-  writeFileSync(`site/public${sdkPath}/LICENSE.txt`, readFileSync(`vendor/${version}/LICENSE`));
-  console.log(`API: ${names.length} declarations, SHA-256 ${digest}`);
+  pages.set(`${dir}/index.md`, `# TypeScript API\n\n${notice ? notice + '\n\n' : ''}The complete public declarations from the ${development ? 'development' : 'pinned'} ${version} SDK: ${names.length} interfaces and type aliases. Use search (Ctrl/Cmd+K) for a type or method, or start with [WorldApi](./WorldApi) and [KardynScript](./KardynScript).\n\nThese types describe the scripting contract; they do not guarantee every host implements every operation. Check [export support](../guides/exports). Missing entities commonly return null or false.\n\n${development ? 'Development source can change.' : `[Original SDK](https://github.com/kardynlabs/kardyn-engine/blob/${sourceRef}/sdk/kardyn.d.ts)`} · [Download local declaration](${sdkPath}/kardyn.d.ts) · [SDK license](${sdkPath}/LICENSE.txt)\n\n${names.includes('NetworkApi') ? 'For host-staged multiplayer input, see [NetworkApi](./NetworkApi) and the [hosted script session guide](../guides/network-scripting). Ordinary CLI scenes start offline.\n\n' : ''}${names.map(n => `- [${n}](./${n})`).join('\n')}\n\n## Provenance\n\nSHA-256 of the vendored declaration:\n\n\`\`\`text\n${digest}\n\`\`\`\n\nPages are rebuilt by \`npm run api\` using the TypeScript parser. Edit the SDK snapshot only when deliberately updating the documented release; see the repository README for the update procedure.\n`);
+  pages.set(`site/public${sdkPath}/kardyn.d.ts`, source);
+  pages.set(`site/public${sdkPath}/LICENSE.txt`, license);
+  return { pages, digest, count: names.length };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { documentedVersions, latest } = await import('./versions.mjs');
+  for (const release of documentedVersions) {
+    const { version } = release;
+    const previewNotice = developmentNotice(version, latest);
+    const { pages, digest, count } = renderApi(release, readFileSync(`vendor/${version}/kardyn.d.ts`, 'utf8'), readFileSync(`vendor/${version}/LICENSE`), previewNotice);
+    const dir = `site/${version}/api`;
+    if (existsSync(dir)) for (const name of readdirSync(dir)) {
+      if (name.endsWith('.md') && !pages.has(`${dir}/${name}`)) unlinkSync(`${dir}/${name}`);
+    }
+    for (const [path, content] of pages) {
+      if (existsSync(path) && readFileSync(path).equals(Buffer.from(content))) continue;
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content);
+    }
+    console.log(`API: ${count} declarations, SHA-256 ${digest}`);
+  }
 }

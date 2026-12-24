@@ -36,9 +36,8 @@ test('v0.17.0 SDK, license and fixtures match tagged fingerprints', () => {
   }
 });
 
-test('v0.17.0 becomes latest while older routes and SDKs remain registered', () => {
-  assert.equal(latest, JSON.parse(read('vendor/v0.18.0/provenance.json')).status === 'released' ? 'v0.18.0' : version);
-  assert.deepEqual(versions.filter(v => v.version !== 'v0.18.0').map(v => v.version), [version, 'v0.16.0', 'v0.15.0', 'v0.14.0', 'v0.13.0', 'v0.12.0']);
+test('v0.17.0 and older routes and SDKs remain registered', () => {
+  assert.deepEqual(versions.slice(versions.findIndex(v => v.version === version)).map(v => v.version), [version, 'v0.16.0', 'v0.15.0', 'v0.14.0', 'v0.13.0', 'v0.12.0']);
   assert.equal(versions.find(v => v.version === version).sdkPath, '/sdk/v0.17.0');
   assert.equal(versions.at(-1).sdkPath, '/sdk');
   assert.match(read('site/index.md'), new RegExp(`link: /${latest.replaceAll('.', '\\.')}/guides/quickstart`));
@@ -68,22 +67,6 @@ test('network reference documents the hosted contract and checked offline fixtur
   assert.match(guide('multiplayer'), /separate single-player browser game/);
 });
 
-test('browser preview is visible, unreleased and separate from released support', () => {
-  const preview = read('site/guide/browser-preview.md');
-  if (latest === 'v0.18.0') {
-    assert.match(preview, /versioned \[v0\.18\.0 browser guide\]/);
-    return;
-  }
-  assert.match(preview, /v0\.18\.0 development/);
-  assert.match(preview, /v0\.17\.0 is the latest released version/);
-  assert.match(preview, /no public v0\.18\.0 download or hosted preview/);
-  assert.match(preview, /simulated Canvas/);
-  assert.match(preview, /staged, discarded if the hook fails/);
-  assert.match(preview, /across browser tabs or crashes/);
-  assert.doesNotMatch(preview, /https?:\/\/[^\s)]*(?:releases\/(?:tag|download)\/v0\.18|\/tree\/v0\.18|\/blob\/v0\.18)/);
-  assert.doesNotMatch(preview, /\]\(https?:\/\/[^\s)]*(?:sparkshift\.html|browser-preview)[^\s)]*\)/);
-  assert.match(read('site/index.md'), /\/guide\/browser-preview/);
-  assert.match(read('site/.vitepress/config.mts'), /link: '\/guide\/browser-preview'/);
-  assert.match(guide('exports'), /no native inventory, abilities, combat, NPCs, animation graphs/);
-  assert.ok(versions.every(v => v.version !== 'v0.18.0'));
+test('browser preview bookmark links to the released v0.18.0 guide', () => {
+  assert.match(read('site/guide/browser-preview.md'), /versioned \[v0\.18\.0 browser guide\]\(\/v0\.18\.0\/guides\/browser\)/);
 });

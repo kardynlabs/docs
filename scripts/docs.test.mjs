@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import ts from 'typescript';
-import { documentedVersions as versions, exampleNames } from './versions.mjs';
+import { documentedVersions as versions, exampleNames, latest } from './versions.mjs';
 function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name.startsWith('.') ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]); }
 test('every public SDK declaration and member has a searchable API heading', () => {
   for (const { version } of versions) {
@@ -36,4 +36,23 @@ test('example SDKs exactly match the pinned SDK', () => {
     assert.equal(readFileSync(`site/public${sdkPath}/kardyn.d.ts`, 'utf8'), sdk);
     assert.equal(readFileSync(`site/public${sdkPath}/LICENSE.txt`, 'utf8'), readFileSync(`vendor/${version}/LICENSE`, 'utf8'));
   }
+});
+
+test('Relay Garden workflow follows publication status and links to the versioned guides', () => {
+  const route = '/guide/workflow-preview';
+  const preview = readFileSync(`site${route}.md`, 'utf8');
+  const released = JSON.parse(readFileSync('vendor/v0.19.0/provenance.json', 'utf8')).status === 'released';
+  assert.equal(latest, released ? 'v0.19.0' : 'v0.18.0');
+  for (const slug of ['upgrade', 'top-down-2d']) assert.ok(preview.includes(`](/v0.19.0/guides/${slug})`));
+  for (const page of ['site/index.md', 'site/versions.md']) {
+    assert.equal(readFileSync(page, 'utf8').includes(`](${route})`), !released, page);
+  }
+  if (released) {
+    assert.doesNotMatch(preview, /in development|unreleased|preview/i);
+    return;
+  }
+  assert.match(preview, /\*\*In development for v0\.19\.0\*\*/);
+  assert.doesNotMatch(preview, /https?:\/\/[^\s)]*v0\.19\.0|KARDYN_VERSION=v0\.19\.0/);
+  assert.match(preview, /--replay relay-garden\/replay\.json/);
+  assert.match(preview, /Score: 2/);
 });
