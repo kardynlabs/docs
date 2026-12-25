@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-const v021Provenance = JSON.parse(readFileSync(new URL('../vendor/v0.21.0/provenance.json', import.meta.url), 'utf8'));
-if (!['development', 'released'].includes(v021Provenance.status)) throw new Error('Unknown v0.21.0 documentation status');
+const v022Provenance = JSON.parse(readFileSync(new URL('../vendor/v0.22.0/provenance.json', import.meta.url), 'utf8'));
+if (!['development', 'released'].includes(v022Provenance.status)) throw new Error('Unknown v0.22.0 documentation status');
 // Add verified releases here, newest first. Keep existing paths stable.
 const priorVersions = [
   { version: 'v0.17.0', examples: 'examples/v0.17.0', sdkPath: '/sdk/v0.17.0', extraExamples: ['network-offline', 'impact-lab', 'initialization', 'caldera', 'relay-garden', 'soundcheck-2d'], guides: [['multiplayer', 'Native multiplayer & Sparkshift'], ['network-scripting', 'Hosted script sessions'], ['upgrade', 'Upgrade to v0.17.0'], ['top-down-2d', 'Relay Garden starter'], ['soundcheck', 'Soundcheck walkthrough'], ['menu-controls', 'Native menu controls'], ['input-profiles', 'Input profiles'], ['audio-mixing', 'Audio mixing'], ['audio-streaming', 'WAV streaming'], ['text-input', 'Text input'], ['localization', 'Localization'], ['caldera', 'Caldera walkthrough'], ['terrain', 'Heightfield terrain'], ['quality', 'Graphics quality'], ['streaming', 'Asset streaming'], ['profiling', 'Frame profiling'], ['architecture', 'Native architecture'], ['animation-mixing', 'Animation mixing & layers'], ['ik', 'Foot placement & IK'], ['animation-motion', 'Root motion & cues'], ['impacts', 'Physics & impact lab'], ['scene-transitions', 'Scene transitions'], ['citadel', 'Citadel walkthrough'], ['project-validation', 'Project validation'], ['save-compatibility', 'Saves & initialization']] },
@@ -13,9 +13,10 @@ const priorVersions = [
 const v018 = { ...priorVersions[0], version: 'v0.18.0', examples: 'examples/v0.18.0', sdkPath: '/sdk/v0.18.0', status: 'released', guides: [['browser', 'Browser player'], ...priorVersions[0].guides.map(([slug, label]) => [slug, label.replace('v0.17.0', 'v0.18.0')])] };
 const v019 = { ...v018, version: 'v0.19.0', examples: 'examples/v0.19.0', sdkPath: '/sdk/v0.19.0', status: 'released', guides: v018.guides.map(([slug, label]) => [slug, label.replace('v0.18.0', 'v0.19.0')]) };
 const v020 = { ...v019, version: 'v0.20.0', examples: 'examples/v0.20.0', sdkPath: '/sdk/v0.20.0', status: 'released', extraExamples: [...v019.extraExamples, 'signal-drift'], guides: [['signal-drift', 'Signal Drift walkthrough'], ...v019.guides.map(([slug, label]) => [slug, label.replace('v0.19.0', 'v0.20.0')])] };
-const v021 = { ...v020, version: 'v0.21.0', examples: 'examples/v0.21.0', sdkPath: '/sdk/v0.21.0', status: v021Provenance.status, extraExamples: [...v020.extraExamples, 'relay-arena'], guides: [['relay-arena', 'Relay Arena walkthrough'], ...v020.guides.map(([slug, label]) => [slug, label.replace('v0.20.0', 'v0.21.0')])] };
-export const previews = v021.status === 'released' ? [] : [v021];
-export const versions = [...(v021.status === 'released' ? [v021] : []), v020, v019, v018, ...priorVersions];
+const v021 = { ...v020, version: 'v0.21.0', examples: 'examples/v0.21.0', sdkPath: '/sdk/v0.21.0', status: 'released', extraExamples: [...v020.extraExamples, 'relay-arena'], guides: [['relay-arena', 'Relay Arena walkthrough'], ...v020.guides.map(([slug, label]) => [slug, label.replace('v0.20.0', 'v0.21.0')])] };
+const v022 = { ...v021, version: 'v0.22.0', examples: 'examples/v0.22.0', sdkPath: '/sdk/v0.22.0', status: v022Provenance.status, extraExamples: [...v021.extraExamples], guides: [['make-signal-drift', 'Make Signal Drift in 15 minutes'], ...v021.guides.map(([slug, label]) => [slug, label.replace('v0.21.0', 'v0.22.0')])] };
+export const previews = v022.status === 'released' ? [] : [v022];
+export const versions = [...(v022.status === 'released' ? [v022] : []), v021, v020, v019, v018, ...priorVersions];
 export const documentedVersions = [...previews, ...versions];
 export const latest = versions[0].version;
 export const exampleNames = ['first-2d', 'first-3d', 'systems'];

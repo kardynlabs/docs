@@ -29,10 +29,15 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'KARDYN / docs',
     nav: [
-      { text: 'Learn', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
+      { text: 'Learn', items: [
+        { text: 'Released quickstarts', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
+        ...(previews.length
+          ? [{ text: `In development (${previews[0].version})`, items: [{ text: 'Make Signal Drift in 15 minutes', link: '/guide/make-signal-drift' }] }]
+          : [{ text: 'Tutorials', items: [{ text: 'Make Signal Drift in 15 minutes', link: `/${versions[0].version}/guides/make-signal-drift` }] }])
+      ] },
       { text: 'API', items: versions.map(({ version }) => ({ text: version, link: `/${version}/api/` })) },
       { text: 'Versions', items: [...versions.map(({ version }) => ({ text: version, link: `/${version}/` })), { text: 'Version policy', link: '/versions' }] },
-      ...previews.map(({ version }) => ({ text: `${version} preview`, link: '/guide/v021-preview' })),
+      ...previews.map(({ version }) => ({ text: `${version} preview`, link: `/${version}/` })),
       { text: 'Source', items: versions.map(({ version }) => ({ text: version, link: `https://github.com/kardynlabs/kardyn-engine/tree/${version}` })) }
     ],
     search: { provider: 'local', options: { detailedView: true } },

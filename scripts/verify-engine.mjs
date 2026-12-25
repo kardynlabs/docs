@@ -14,7 +14,10 @@ function run(args) {
   console.log(`PASS: kardyn ${args.join(' ')}`);
   return result;
 }
-if (run(['--version']).trim() !== `kardyn ${version.slice(1)}`) throw new Error('Wrong engine version');
+const actualVersion = run(['--version']).trim();
+const expectedVersion = `kardyn ${version.slice(1)}`;
+const allowedVersions = release.status === 'development' ? [expectedVersion, `kardyn ${latest.slice(1)}`] : [expectedVersion];
+if (!allowedVersions.includes(actualVersion)) throw new Error(`Wrong engine version: got "${actualVersion}", expected ${allowedVersions.join(' or ')}`);
 if (version !== 'v0.12.0') {
   for (const name of [...exampleNames, ...extraExamples]) run(['validate', `${examples}/${name}`, '--json']);
 }
@@ -48,7 +51,7 @@ if (extraExamples.includes('soundcheck-2d')) {
     if (!snapshot.hud.some(item => item.text === expected)) throw new Error(`Missing ${expected} in ${scene}`);
   }
 }
-if (version === 'v0.19.0' || version === 'v0.20.0' || version === 'v0.21.0') {
+if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version)) {
   const project = `${examples}/relay-garden`;
   const replay = `${project}/replay.json`;
   const out = '.verification/relay-garden';
@@ -109,6 +112,52 @@ if (extraExamples.includes('signal-drift')) {
     throw new Error('Incomplete Signal Drift web export');
   }
   console.log('PASS: Signal Drift multi-scene validation, 420-tick replay, bundle, native and web export');
+}
+if (version === 'v0.22.0') {
+  const out = '.verification/signal-drift-template';
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const bad3d = `${out}/bad-3d`;
+  let rejected3d = false;
+  try {
+    execFileSync(resolve(binary), ['init', bad3d, '--mode', '3d', '--template', 'signal-drift'], { env, stdio: 'pipe' });
+  } catch {
+    rejected3d = true;
+  }
+  if (!rejected3d || existsSync(bad3d)) throw new Error('--template signal-drift must reject --mode 3d without creating files');
+  const fresh = `${out}/my-game`;
+  run(['init', fresh, '--template', 'signal-drift']);
+  for (const file of ['scene.toml', 'arena.toml', 'summary.toml', 'title.ts', 'arena.ts', 'summary.ts', 'shared.ts', 'replay.json', 'README.md', 'tsconfig.json', 'sdk/kardyn.d.ts', 'AGENTS.md', '.mcp.json']) {
+    if (!existsSync(`${fresh}/${file}`)) throw new Error(`Missing signal-drift template file: ${file}`);
+  }
+  if (!readFileSync(`${fresh}/scene.toml`, 'utf8').includes('name = "my-game"')) throw new Error('signal-drift template did not bind scene name');
+  if (JSON.parse(readFileSync(`${fresh}/replay.json`, 'utf8')).scene !== 'my-game') throw new Error('signal-drift template did not bind replay scene');
+  for (const tsFile of ['title.ts', 'arena.ts', 'summary.ts', 'shared.ts']) {
+    if (!readFileSync(`${fresh}/${tsFile}`, 'utf8').includes('./sdk/kardyn')) throw new Error(`signal-drift template did not rewrite SDK import in ${tsFile}`);
+  }
+  let overwriteBlocked = false;
+  try {
+    execFileSync(resolve(binary), ['init', fresh, '--template', 'signal-drift'], { env, stdio: 'pipe' });
+  } catch {
+    overwriteBlocked = true;
+  }
+  if (!overwriteBlocked) throw new Error('signal-drift template unexpectedly overwrote existing files without --force');
+  const report = JSON.parse(run(['validate', fresh, '--affected-by', 'shared.ts', '--json']));
+  if (report.schema_version !== 1 || !['scene.toml', 'arena.toml', 'summary.toml'].every(file => report.affected.includes(file))) {
+    throw new Error('Missing signal-drift template multi-scene dependencies');
+  }
+  const replayArgs = [`${fresh}/scene.toml`, '--ticks', '420', '--replay', `${fresh}/replay.json`];
+  run(['test', '--headless', ...replayArgs]);
+  const snapshot = JSON.parse(run(['inspect', ...replayArgs]));
+  if (!snapshot.hud.some(item => item.text === 'SIGNAL LOCKED') || !snapshot.hud.some(item => item.text === 'Score: 878')) {
+    throw new Error('signal-drift template replay did not reach SIGNAL LOCKED / Score: 878');
+  }
+  const web = `${out}/dist`;
+  run(['export', '--web', fresh, '--out', web, '--force']);
+  if (!existsSync(`${web}/manifest.json`) || !readFileSync(`${web}/index.html`, 'utf8').includes('data:image/svg+xml')) {
+    throw new Error('Incomplete signal-drift template web export');
+  }
+  console.log('PASS: kardyn init --template signal-drift smoke check, replay and web export');
 }
 if (extraExamples.includes('relay-arena')) {
   const project = `${examples}/relay-arena`;

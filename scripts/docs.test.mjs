@@ -78,7 +78,6 @@ test('v0.21.0 preview follows publication status and links to the versioned guid
   const route = '/guide/v021-preview';
   const preview = readFileSync(`site${route}.md`, 'utf8');
   const released = JSON.parse(readFileSync('vendor/v0.21.0/provenance.json', 'utf8')).status === 'released';
-  assert.equal(latest, released ? 'v0.21.0' : 'v0.20.0');
   assert.equal(versions.some(v => v.version === 'v0.21.0'), released);
   for (const page of ['site/index.md', 'site/versions.md']) {
     assert.equal(readFileSync(page, 'utf8').includes(`](${route})`), !released, page);
@@ -95,6 +94,70 @@ test('v0.21.0 preview follows publication status and links to the versioned guid
   assert.ok(preview.includes('](/v0.20.0/guides/installation)'));
   for (const marker of ['crates/kardyn-render/src/gamepad/macos.rs', 'web/audio_stream.mjs', '206 Partial Content', 'examples/relay-arena/', '--players 4', '?ws=']) {
     assert.ok(preview.includes(marker), `v021-preview missing ${marker}`);
+  }
+  assert.ok(readFileSync('site/.vitepress/config.mts', 'utf8').includes(`'${route}'`));
+});
+
+test('Make Signal Drift in 15 minutes guide follows v0.22.0 publication status', () => {
+  const route = '/guide/make-signal-drift';
+  const guide = readFileSync(`site${route}.md`, 'utf8');
+  const released = JSON.parse(readFileSync('vendor/v0.22.0/provenance.json', 'utf8')).status === 'released';
+  assert.equal(latest, released ? 'v0.22.0' : 'v0.21.0');
+  assert.equal(versions.some(v => v.version === 'v0.22.0'), released);
+  const headings = [
+    '## 1. Install Kardyn',
+    '## 2. Create your project',
+    '## 3. Play it locally',
+    '## 4. Make it yours',
+    '## 5. Verify deterministically',
+    '## 6. Export and publish to the web',
+  ];
+  const markers = [
+    'kardyn init my-game --template signal-drift',
+    'kardyn run scene.toml --window',
+    'kardyn validate . --affected-by shared.ts --json',
+    'kardyn test --headless scene.toml --replay replay.json',
+    'kardyn inspect scene.toml --ticks 420 --replay replay.json',
+    'kardyn export --web . --out dist --force',
+    'python3 -m http.server 8080 --bind 127.0.0.1 --directory dist',
+    'NEON RELAY',
+    'const dashCooldown = 54;',
+    'custom-replay.json',
+    './sdk/kardyn',
+    'kardyn host',
+    '?ws=',
+    'GitHub Pages',
+    'Cloudflare Pages',
+    'Netlify',
+  ];
+  if (released) {
+    for (const slug of ['make-signal-drift', 'upgrade', 'installation', 'signal-drift']) {
+      assert.ok(guide.includes(`](/v0.22.0/guides/${slug})`), slug);
+    }
+    assert.doesNotMatch(guide, /in development|unreleased|preview/i);
+    const versioned = readFileSync('site/v0.22.0/guides/make-signal-drift.md', 'utf8');
+    assert.doesNotMatch(versioned, /in development|unreleased/i);
+    for (const heading of headings) assert.ok(versioned.includes(heading), `v0.22.0 make-signal-drift missing heading ${heading}`);
+    for (const marker of markers) assert.ok(versioned.includes(marker), `v0.22.0 make-signal-drift missing ${marker}`);
+    for (const page of ['site/index.md', 'site/versions.md']) {
+      const content = readFileSync(page, 'utf8');
+      assert.ok(!content.includes(`](${route})`), `${page} should link to versioned v0.22.0 guide after release`);
+      assert.doesNotMatch(content, /in development for v0\.22\.0/i, page);
+    }
+    return;
+  }
+  assert.match(guide, /^# Make Signal Drift in 15 minutes\n\n\*\*In development for v0\.22\.0\.\*\* Published downloads and installers remain on \[v0\.21\.0\]\(\/v0\.21\.0\/guides\/installation\)\./);
+  assert.doesNotMatch(guide, /(?:https?:\/\/|\/releases\/download\/)[^\s)]*v0\.22\.0|KARDYN_VERSION=v0\.22\.0/i);
+  for (const heading of headings) {
+    assert.ok(guide.includes(heading), `make-signal-drift missing heading ${heading}`);
+  }
+  for (const marker of markers) {
+    assert.ok(guide.includes(marker), `make-signal-drift missing ${marker}`);
+  }
+  for (const page of ['site/index.md', 'site/versions.md']) {
+    const content = readFileSync(page, 'utf8');
+    assert.ok(content.includes(`](${route})`), `${page} missing link to ${route}`);
+    assert.match(content, /in development for v0\.22\.0/i, `${page} missing v0.22.0 in-development label`);
   }
   assert.ok(readFileSync('site/.vitepress/config.mts', 'utf8').includes(`'${route}'`));
 });
