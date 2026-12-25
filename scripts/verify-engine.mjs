@@ -48,7 +48,7 @@ if (extraExamples.includes('soundcheck-2d')) {
     if (!snapshot.hud.some(item => item.text === expected)) throw new Error(`Missing ${expected} in ${scene}`);
   }
 }
-if (version === 'v0.19.0' || version === 'v0.20.0') {
+if (version === 'v0.19.0' || version === 'v0.20.0' || version === 'v0.21.0') {
   const project = `${examples}/relay-garden`;
   const replay = `${project}/replay.json`;
   const out = '.verification/relay-garden';
@@ -109,6 +109,32 @@ if (extraExamples.includes('signal-drift')) {
     throw new Error('Incomplete Signal Drift web export');
   }
   console.log('PASS: Signal Drift multi-scene validation, 420-tick replay, bundle, native and web export');
+}
+if (extraExamples.includes('relay-arena')) {
+  const project = `${examples}/relay-arena`;
+  const replay = `${project}/replay.json`;
+  const out = '.verification/relay-arena';
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const report = JSON.parse(run(['validate', project, '--affected-by', 'script.ts', '--json']));
+  if (report.schema_version !== 1 || !report.affected.includes('scene.toml')) {
+    throw new Error('Missing Relay Arena scene dependency');
+  }
+  const replayArgs = [`${project}/scene.toml`, '--ticks', '240', '--replay', replay];
+  run(['test', '--headless', ...replayArgs]);
+  const snapshot = JSON.parse(run(['inspect', ...replayArgs]));
+  if (!snapshot.hud.some(item => item.text === 'ARENA COMPLETE')) throw new Error('Missing ARENA COMPLETE in Relay Arena replay');
+  run(['package', project, '--replay', replay, '--verify', '--out', `${out}/bundle`]);
+  run(['verify', `${out}/bundle`]);
+  run(['export', '--native', project, '--name', 'relay-arena', '--out', `${out}/native`]);
+  const executable = `${out}/native/relay-arena${process.platform === 'win32' ? '.exe' : ''}`;
+  execFileSync(resolve(executable), ['--headless', '--ticks', '240', '--replay', replay], { env });
+  const web = `${out}/web`;
+  run(['export', '--web', project, '--out', web]);
+  if (!existsSync(`${web}/manifest.json`) || !existsSync(`${web}/audio_stream.mjs`) || !readFileSync(`${web}/index.html`, 'utf8').includes('data:image/svg+xml')) {
+    throw new Error('Incomplete Relay Arena web export');
+  }
+  console.log('PASS: Relay Arena validation, 240-tick replay, bundle, native and web export');
 }
 if (extraExamples.includes('caldera')) {
   const report = JSON.parse(run(['bench', `${examples}/caldera/scene.toml`, '--ticks', '60', '--warmup', '1', '--samples', '3']));

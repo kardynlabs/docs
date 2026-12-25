@@ -61,7 +61,7 @@ test('v0.20.0 preview follows publication status and links to the versioned guid
   const route = '/guide/v020-preview';
   const preview = readFileSync(`site${route}.md`, 'utf8');
   const released = JSON.parse(readFileSync('vendor/v0.20.0/provenance.json', 'utf8')).status === 'released';
-  assert.equal(latest, released ? 'v0.20.0' : 'v0.19.0');
+  assert.equal(versions.some(v => v.version === 'v0.20.0'), released);
   for (const slug of ['upgrade', 'signal-drift', 'browser']) assert.ok(preview.includes(`](/v0.20.0/guides/${slug})`));
   for (const page of ['site/index.md', 'site/versions.md']) {
     assert.equal(readFileSync(page, 'utf8').includes(`](${route})`), !released, page);
@@ -72,4 +72,29 @@ test('v0.20.0 preview follows publication status and links to the versioned guid
   }
   assert.match(preview, /^# [^\n]+\n\n\*\*In development for v0\.20\.0\*\*/);
   assert.doesNotMatch(preview, /(?:https?:\/\/|\/releases\/download\/)[^\s)]*v0\.20\.0|KARDYN_VERSION=v0\.20\.0/i);
+});
+
+test('v0.21.0 preview follows publication status and links to the versioned guides', () => {
+  const route = '/guide/v021-preview';
+  const preview = readFileSync(`site${route}.md`, 'utf8');
+  const released = JSON.parse(readFileSync('vendor/v0.21.0/provenance.json', 'utf8')).status === 'released';
+  assert.equal(latest, released ? 'v0.21.0' : 'v0.20.0');
+  assert.equal(versions.some(v => v.version === 'v0.21.0'), released);
+  for (const page of ['site/index.md', 'site/versions.md']) {
+    assert.equal(readFileSync(page, 'utf8').includes(`](${route})`), !released, page);
+  }
+  if (released) {
+    for (const slug of ['upgrade', 'relay-arena', 'browser', 'audio-streaming', 'input-profiles']) {
+      assert.ok(preview.includes(`](/v0.21.0/guides/${slug})`), slug);
+    }
+    assert.doesNotMatch(preview, /in development|unreleased|preview/i);
+    return;
+  }
+  assert.match(preview, /^# [^\n]+\n\n\*\*In development for v0\.21\.0\*\*/);
+  assert.doesNotMatch(preview, /(?:https?:\/\/|\/releases\/download\/)[^\s)]*v0\.21\.0|KARDYN_VERSION=v0\.21\.0/i);
+  assert.ok(preview.includes('](/v0.20.0/guides/installation)'));
+  for (const marker of ['crates/kardyn-render/src/gamepad/macos.rs', 'web/audio_stream.mjs', '206 Partial Content', 'examples/relay-arena/', '--players 4', '?ws=']) {
+    assert.ok(preview.includes(marker), `v021-preview missing ${marker}`);
+  }
+  assert.ok(readFileSync('site/.vitepress/config.mts', 'utf8').includes(`'${route}'`));
 });

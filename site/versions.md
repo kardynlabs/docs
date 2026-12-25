@@ -1,7 +1,8 @@
 # Documentation versions
 
-The default entry point documents **Kardyn v0.20.0**. Guides and reference pages stay under their release paths. The root is an entry point, not an unversioned API contract.
+The default entry point documents **Kardyn v0.21.0**. Guides and reference pages stay under their release paths. The root is an entry point, not an unversioned API contract.
 
+- [v0.21.0](./v0.21.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.21.0)
 - [v0.20.0](./v0.20.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.20.0)
 - [v0.19.0](./v0.19.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.19.0)
 - [v0.18.0](./v0.18.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.18.0)
@@ -12,7 +13,7 @@ The default entry point documents **Kardyn v0.20.0**. Guides and reference pages
 - [v0.13.0](./v0.13.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.13.0)
 - [v0.12.0](./v0.12.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.12.0)
 
-The [v0.20.0 browser guide](./v0.20.0/guides/browser) covers exports and host limits. Only verified releases appear in the release selector. Match the SDK, executable and examples to one release. Pin installation explicitly. Read the [upgrade guide](./v0.20.0/guides/upgrade) and [save compatibility](./v0.20.0/guides/save-compatibility).
+The [v0.21.0 browser guide](./v0.21.0/guides/browser) covers exports and host limits. Only verified releases appear in the release selector. Match the SDK, executable and examples to one release. Pin installation explicitly. Read the [upgrade guide](./v0.21.0/guides/upgrade) and [save compatibility](./v0.21.0/guides/save-compatibility).
 
 The sidebar follows the version of the current page. The version menu opens each release's overview. Search covers all documented versions; check the path before using a result. The original `/sdk/kardyn.d.ts` download remains pinned to v0.12.0; newer downloads include their version in the path.
 

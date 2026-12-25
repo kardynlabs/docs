@@ -1,0 +1,103 @@
+# TypeScript API
+
+The complete public declarations from the pinned v0.21.0 SDK: 83 interfaces and type aliases. Use search (Ctrl/Cmd+K) for a type or method, or start with [WorldApi](./WorldApi) and [KardynScript](./KardynScript).
+
+These types describe the scripting contract; they do not guarantee every host implements every operation. Check [export support](../guides/exports). Missing entities commonly return null or false.
+
+[Original SDK](https://github.com/kardynlabs/kardyn-engine/blob/v0.21.0/sdk/kardyn.d.ts) · [Download local declaration](/sdk/v0.21.0/kardyn.d.ts) · [SDK license](/sdk/v0.21.0/LICENSE.txt)
+
+For host-staged multiplayer input, see [NetworkApi](./NetworkApi) and the [hosted script session guide](../guides/network-scripting). Ordinary CLI scenes start offline.
+
+- [ParticleProfile](./ParticleProfile)
+- [ParticleEmitterDesc](./ParticleEmitterDesc)
+- [TrailDesc](./TrailDesc)
+- [Vec2](./Vec2)
+- [Vec3](./Vec3)
+- [Quat](./Quat)
+- [Ray](./Ray)
+- [EntityState](./EntityState)
+- [Impact](./Impact)
+- [ImpactApi](./ImpactApi)
+- [CollisionEvent](./CollisionEvent)
+- [RaycastHit](./RaycastHit)
+- [RaySpan](./RaySpan)
+- [NavPoint](./NavPoint)
+- [NavigationSurface](./NavigationSurface)
+- [SpatialFilter](./SpatialFilter)
+- [RoundSpec](./RoundSpec)
+- [RoundImpact](./RoundImpact)
+- [CharacterMoveOptions](./CharacterMoveOptions)
+- [CharacterMoveResult](./CharacterMoveResult)
+- [ThirdPersonInput](./ThirdPersonInput)
+- [ThirdPersonResult](./ThirdPersonResult)
+- [OrbitCameraInput](./OrbitCameraInput)
+- [OrbitView](./OrbitView)
+- [StateApi](./StateApi)
+- [DebugApi](./DebugApi)
+- [Decal](./Decal)
+- [PostProcessSpec](./PostProcessSpec)
+- [MouseButton](./MouseButton)
+- [InputBindings](./InputBindings)
+- [InputProfiles](./InputProfiles)
+- [InputApi](./InputApi)
+- [TextAlign](./TextAlign)
+- [AudioBus](./AudioBus)
+- [AudioSubBus](./AudioSubBus)
+- [AudioBusFilterSpec](./AudioBusFilterSpec)
+- [AudioAuxEffectSpec](./AudioAuxEffectSpec)
+- [MusicTransitionMode](./MusicTransitionMode)
+- [MusicFadeCurve](./MusicFadeCurve)
+- [MusicContinuity](./MusicContinuity)
+- [MusicTransitionSpec](./MusicTransitionSpec)
+- [MenuTheme](./MenuTheme)
+- [MenuChoiceOption](./MenuChoiceOption)
+- [MenuWidget](./MenuWidget)
+- [MenuSpec](./MenuSpec)
+- [MenuAction](./MenuAction)
+- [HudApi](./HudApi)
+- [SpawnEntitySpec](./SpawnEntitySpec)
+- [TargetArc](./TargetArc)
+- [EffectSpec](./EffectSpec)
+- [AbilitySpec](./AbilitySpec)
+- [ActiveEffect](./ActiveEffect)
+- [AbilityApi](./AbilityApi)
+- [MeleeSpec](./MeleeSpec)
+- [NpcSpec](./NpcSpec)
+- [NpcState](./NpcState)
+- [CombatState](./CombatState)
+- [AnimationMix](./AnimationMix)
+- [IKChain](./IKChain)
+- [AnimationCue](./AnimationCue)
+- [AnimationMotionSpec](./AnimationMotionSpec)
+- [AnimationControlSpec](./AnimationControlSpec)
+- [PointLightSpec](./PointLightSpec)
+- [ParticleBurstSpec](./ParticleBurstSpec)
+- [InventoryCatalog](./InventoryCatalog)
+- [InventoryView](./InventoryView)
+- [InventoryApi](./InventoryApi)
+- [ComponentApi](./ComponentApi)
+- [GameEvent](./GameEvent)
+- [EventApi](./EventApi)
+- [PoolTemplate](./PoolTemplate)
+- [PoolSpec](./PoolSpec)
+- [PoolAcquireSpec](./PoolAcquireSpec)
+- [PoolStats](./PoolStats)
+- [PoolApi](./PoolApi)
+- [LocalizationConfig](./LocalizationConfig)
+- [LocalizationApi](./LocalizationApi)
+- [NetworkInput](./NetworkInput)
+- [NetworkPlayerInput](./NetworkPlayerInput)
+- [NetworkSnapshot](./NetworkSnapshot)
+- [NetworkApi](./NetworkApi)
+- [WorldApi](./WorldApi)
+- [KardynScript](./KardynScript)
+
+## Provenance
+
+SHA-256 of the vendored declaration:
+
+```text
+7e2a41c584ab9d071e978969fb4e6d769eb19255584de66fc12545ac2cf9b0bc
+```
+
+Pages are rebuilt by `npm run api` using the TypeScript parser. Edit the SDK snapshot only when deliberately updating the documented release; see the repository README for the update procedure.
