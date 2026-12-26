@@ -102,7 +102,7 @@ test('Signal Drift in a few seconds guide follows v0.22.0 publication status', (
   const route = '/guide/make-signal-drift';
   const guide = readFileSync(`site${route}.md`, 'utf8');
   const released = JSON.parse(readFileSync('vendor/v0.22.0/provenance.json', 'utf8')).status === 'released';
-  assert.equal(latest, released ? 'v0.22.0' : 'v0.21.0');
+  if (!released) assert.equal(latest, 'v0.21.0');
   assert.equal(versions.some(v => v.version === 'v0.22.0'), released);
   const headings = [
     '## 1. Install Kardyn',
@@ -158,6 +158,64 @@ test('Signal Drift in a few seconds guide follows v0.22.0 publication status', (
     const content = readFileSync(page, 'utf8');
     assert.ok(content.includes(`](${route})`), `${page} missing link to ${route}`);
     assert.match(content, /in development for v0\.22\.0/i, `${page} missing v0.22.0 in-development label`);
+  }
+  assert.ok(readFileSync('site/.vitepress/config.mts', 'utf8').includes(`'${route}'`));
+});
+
+test('Third-Person 3D starter guide follows v0.23.0 publication status', () => {
+  const route = '/guide/third-person-3d-starter';
+  const guide = readFileSync(`site${route}.md`, 'utf8');
+  const released = JSON.parse(readFileSync('vendor/v0.23.0/provenance.json', 'utf8')).status === 'released';
+  assert.equal(latest, released ? 'v0.23.0' : 'v0.22.0');
+  assert.equal(versions.some(v => v.version === 'v0.23.0'), released);
+  const sharedMarkers = [
+    '--template third-person-3d',
+    'allowImportingTsExtensions',
+    'Union semantics',
+    'missing_entities',
+    'JSON-encoded string',
+    'compact: false',
+    'omit `replay`',
+    'always emit compact output',
+    'world.isTest',
+    'armsSucceeded === armAttempts',
+    'last_clear_ticks',
+    'hits_landed',
+    'abilities.json',
+    'combat.json',
+    'ability-drill.json',
+    '"44"',
+    '"110"',
+    '"142"',
+    'customization demonstration',
+  ];
+  if (released) {
+    for (const slug of ['third-person-3d-starter', 'upgrade', 'installation']) {
+      assert.ok(guide.includes(`](/v0.23.0/guides/${slug})`), slug);
+    }
+    assert.doesNotMatch(guide, /in development|unreleased|preview/i);
+    const versioned = readFileSync('site/v0.23.0/guides/third-person-3d-starter.md', 'utf8');
+    assert.doesNotMatch(versioned, /in development|unreleased|\.\/target\/debug\/kardyn/i);
+    assert.ok(versioned.includes('kardyn 0.23.0'));
+    for (const marker of sharedMarkers) assert.ok(versioned.includes(marker), `v0.23.0 third-person-3d-starter missing ${marker}`);
+    for (const page of ['site/index.md', 'site/versions.md']) {
+      const content = readFileSync(page, 'utf8');
+      assert.ok(!content.includes(`](${route})`), `${page} should link to versioned v0.23.0 guide after release`);
+      assert.doesNotMatch(content, /in development for v0\.23\.0/i, page);
+    }
+    return;
+  }
+  assert.match(guide, /^# Third-Person 3D Starter and MCP Playtesting\n\n\*\*In development for v0\.23\.0\.\*\* Published downloads and installers remain on \[v0\.22\.0\]\(\/v0\.22\.0\/guides\/installation\)\./);
+  assert.doesNotMatch(guide, /(?:https?:\/\/|\/releases\/download\/)[^\s)]*v0\.23\.0|KARDYN_VERSION=v0\.23\.0/i);
+  assert.ok(guide.includes('./target/debug/kardyn init my-game --template third-person-3d'));
+  assert.doesNotMatch(guide, /^kardyn\s/m, 'development preview commands must invoke ./target/debug/kardyn, not bare kardyn');
+  for (const marker of sharedMarkers) {
+    assert.ok(guide.includes(marker), `third-person-3d-starter missing ${marker}`);
+  }
+  for (const page of ['site/index.md', 'site/versions.md']) {
+    const content = readFileSync(page, 'utf8');
+    assert.ok(content.includes(`](${route})`), `${page} missing link to ${route}`);
+    assert.match(content, /in development for v0\.23\.0/i, `${page} missing v0.23.0 in-development label`);
   }
   assert.ok(readFileSync('site/.vitepress/config.mts', 'utf8').includes(`'${route}'`));
 });

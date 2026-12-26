@@ -51,7 +51,7 @@ if (extraExamples.includes('soundcheck-2d')) {
     if (!snapshot.hud.some(item => item.text === expected)) throw new Error(`Missing ${expected} in ${scene}`);
   }
 }
-if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version)) {
+if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version)) {
   const project = `${examples}/relay-garden`;
   const replay = `${project}/replay.json`;
   const out = '.verification/relay-garden';
@@ -113,7 +113,7 @@ if (extraExamples.includes('signal-drift')) {
   }
   console.log('PASS: Signal Drift multi-scene validation, 420-tick replay, bundle, native and web export');
 }
-if (version === 'v0.22.0') {
+if (['v0.22.0', 'v0.23.0'].includes(version)) {
   const out = '.verification/signal-drift-template';
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -158,6 +158,81 @@ if (version === 'v0.22.0') {
     throw new Error('Incomplete signal-drift template web export');
   }
   console.log('PASS: kardyn init --template signal-drift smoke check, replay and web export');
+}
+if (version === 'v0.23.0') {
+  const out = '.verification/third-person-3d-template';
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const bad2d = `${out}/bad-2d`;
+  let rejected2d = false;
+  try {
+    execFileSync(resolve(binary), ['init', bad2d, '--mode', '2d', '--template', 'third-person-3d'], { env, stdio: 'pipe' });
+  } catch {
+    rejected2d = true;
+  }
+  if (!rejected2d || existsSync(bad2d)) throw new Error('--template third-person-3d must reject --mode 2d without creating files');
+  const fresh = `${out}/my-3d-game`;
+  run(['init', fresh, '--template', 'third-person-3d']);
+  for (const file of [
+    'scene.toml', 'script.ts', 'abilities.ts', 'equipment.ts', 'assets/courier.glb',
+    'replay.json', 'combat.json', 'abilities.json', 'equipment.json', 'ability-drill.json',
+    'README.md', 'tsconfig.json', 'sdk/kardyn.d.ts', 'AGENTS.md', '.mcp.json',
+    '.agents/skills/kardyn-game-dev/SKILL.md', '.agents/skills/kardyn-mcp-testing/SKILL.md',
+  ]) {
+    if (!existsSync(`${fresh}/${file}`)) throw new Error(`Missing third-person-3d template file: ${file}`);
+  }
+  if (!readFileSync(`${fresh}/scene.toml`, 'utf8').includes('name = "my-3d-game"')) throw new Error('third-person-3d template did not bind scene name');
+  for (const replayFile of ['replay.json', 'combat.json', 'abilities.json', 'equipment.json', 'ability-drill.json']) {
+    if (JSON.parse(readFileSync(`${fresh}/${replayFile}`, 'utf8')).scene !== 'my-3d-game') throw new Error(`third-person-3d template did not bind scene in ${replayFile}`);
+  }
+  if (!JSON.parse(readFileSync(`${fresh}/tsconfig.json`, 'utf8')).compilerOptions?.allowImportingTsExtensions) {
+    throw new Error('third-person-3d tsconfig.json missing allowImportingTsExtensions: true');
+  }
+  let overwriteBlocked = false;
+  try {
+    execFileSync(resolve(binary), ['init', fresh, '--template', 'third-person-3d'], { env, stdio: 'pipe' });
+  } catch {
+    overwriteBlocked = true;
+  }
+  if (!overwriteBlocked) throw new Error('third-person-3d template unexpectedly overwrote existing files without --force');
+  const report = JSON.parse(run(['validate', fresh, '--affected-by', 'abilities.ts', '--json']));
+  if (report.schema_version !== 1 || !report.affected.includes('scene.toml') || !report.affected.includes('script.ts')) {
+    throw new Error('Missing third-person-3d template dependencies for abilities.ts');
+  }
+  run(['test', '--headless', `${fresh}/scene.toml`, '--replay', `${fresh}/replay.json`]);
+  run(['test', '--headless', `${fresh}/scene.toml`, '--replay', `${fresh}/combat.json`]);
+  run(['test', '--headless', `${fresh}/scene.toml`, '--replay', `${fresh}/abilities.json`]);
+  run(['test', '--headless', `${fresh}/scene.toml`, '--replay', `${fresh}/equipment.json`]);
+  run(['test', '--headless', `${fresh}/scene.toml`, '--replay', `${fresh}/ability-drill.json`, '--ticks', '390']);
+  const abilitiesSnap = JSON.parse(run(['inspect', `${fresh}/scene.toml`, '--ticks', '139', '--replay', `${fresh}/abilities.json`, '--entity', 'courier', '--entity', 'drone', '--compact']));
+  if (
+    abilitiesSnap.total_entities !== 79
+    || abilitiesSnap.matched_entities !== 2
+    || 'missing_entities' in abilitiesSnap
+    || abilitiesSnap.state?.drill_status !== '"cleared"'
+    || abilitiesSnap.state?.clear_ticks !== '44'
+    || abilitiesSnap.state?.defeat_tick !== '139'
+    || abilitiesSnap.state?.drone_hp !== '0'
+  ) {
+    throw new Error(`Unexpected compact inspect output for abilities.json: ${JSON.stringify(abilitiesSnap.state)}`);
+  }
+  const combatSnap = JSON.parse(run(['inspect', `${fresh}/scene.toml`, '--ticks', '205', '--replay', `${fresh}/combat.json`, '--entity', 'courier', '--entity', 'drone', '--compact']));
+  if (combatSnap.state?.drill_status !== '"cleared"' || combatSnap.state?.clear_ticks !== '110' || combatSnap.state?.defeat_tick !== '205') {
+    throw new Error(`Unexpected compact inspect output for combat.json: ${JSON.stringify(combatSnap.state)}`);
+  }
+  const drillSnap = JSON.parse(run(['inspect', `${fresh}/scene.toml`, '--ticks', '390', '--replay', `${fresh}/ability-drill.json`, '--entity', 'courier', '--entity', 'drone', '--compact']));
+  if (drillSnap.state?.drill_status !== '"cleared"' || drillSnap.state?.clear_ticks !== '142' || drillSnap.state?.rounds_cleared !== '2' || drillSnap.state?.hits_landed !== '5') {
+    throw new Error(`Unexpected compact inspect output for ability-drill.json: ${JSON.stringify(drillSnap.state)}`);
+  }
+  const tagSnap = JSON.parse(run(['inspect', `${fresh}/scene.toml`, '--ticks', '100', '--replay', `${fresh}/abilities.json`, '--tag', 'training', '--compact']));
+  if (tagSnap.matched_entities !== 1 || tagSnap.entities?.[0]?.name !== 'drone') {
+    throw new Error('Unexpected --tag training compact inspect output');
+  }
+  const nativeOut = `${out}/native`;
+  run(['export', '--native', fresh, '--name', 'my-3d-game', '--out', nativeOut, '--force']);
+  const executable = `${nativeOut}/my-3d-game${process.platform === 'win32' ? '.exe' : ''}`;
+  execFileSync(resolve(executable), ['--headless', '--ticks', '240', '--replay', `${fresh}/abilities.json`], { env });
+  console.log('PASS: kardyn init --template third-person-3d smoke check, compact filtered inspect, replays and native export');
 }
 if (extraExamples.includes('relay-arena')) {
   const project = `${examples}/relay-arena`;
