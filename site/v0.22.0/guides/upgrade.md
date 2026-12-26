@@ -1,6 +1,6 @@
 # Upgrade to Kardyn v0.22.0
 
-Kardyn v0.22.0 adds the standalone `signal-drift` project starter template (`kardyn init <dir> --template signal-drift`), fixes Rust 1.94 Clippy warnings across the workspace, refreshes the Track 4 roadmap, and pairs the template with the [Make Signal Drift in 15 minutes](./make-signal-drift) end-to-end tutorial.
+Kardyn v0.22.0 adds the standalone `signal-drift` project starter template (`kardyn init <dir> --template signal-drift`), fixes Rust 1.94 Clippy warnings across the workspace, refreshes the Track 4 roadmap, and pairs the template with the [Signal Drift in a few seconds](./make-signal-drift) end-to-end tutorial.
 
 ## Compatibility with v0.21.0
 
@@ -21,7 +21,7 @@ kardyn inspect scene.toml --ticks 420 --replay replay.json
 kardyn export --web . --out dist --force
 ```
 
-`--template signal-drift` defaults to 2D mode, rejects `--mode 3d` before writing any files, and refuses to overwrite existing target files unless `--force` is passed. Follow [Make Signal Drift in 15 minutes](./make-signal-drift) for the full customize, verify and publish workflow.
+`--template signal-drift` defaults to 2D mode, rejects `--mode 3d` before writing any files, and refuses to overwrite existing target files unless `--force` is passed. Follow [Signal Drift in a few seconds](./make-signal-drift) for the full customize, verify and publish workflow.
 
 ## Rust 1.94 Clippy fixes
 
@@ -45,4 +45,4 @@ kardyn export --web my-game --out dist/my-game-web --force
 
 Confirm `validate --affected-by shared.ts` lists `scene.toml`, `arena.toml` and `summary.toml`, and confirm the 420-tick replay finishes on `SIGNAL LOCKED` with `Score: 878`.
 
-See [Make Signal Drift in 15 minutes](./make-signal-drift), the [Signal Drift walkthrough](./signal-drift), the [Relay Arena walkthrough](./relay-arena), [browser player](./browser), [package and export](./exports) and [v0.21.0 migration notes](/v0.21.0/guides/upgrade) when upgrading from an earlier release.
+See [Signal Drift in a few seconds](./make-signal-drift), the [Signal Drift walkthrough](./signal-drift), the [Relay Arena walkthrough](./relay-arena), [browser player](./browser), [package and export](./exports) and [v0.21.0 migration notes](/v0.21.0/guides/upgrade) when upgrading from an earlier release.

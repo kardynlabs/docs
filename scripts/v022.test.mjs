@@ -81,7 +81,7 @@ test('vendored bytes, fixtures and generated Relay Garden replay match their sou
   assert.ok(relayArenaReplay.frames.length >= 10);
 });
 
-test('v0.22.0 guides cover Make Signal Drift in 15 minutes, upgrade notes and carried-forward workflows', () => {
+test('v0.22.0 guides cover Signal Drift in a few seconds, upgrade notes and carried-forward workflows', () => {
   assert.equal(guide('browser'), renderBrowserGuide(read(`vendor/${version}/browser.md`), !released));
   for (const text of [
     'kardyn init my-game --template signal-drift',
@@ -111,7 +111,7 @@ test('v0.22.0 guides cover Make Signal Drift in 15 minutes, upgrade notes and ca
     'crates/kardyn-render/src/window.rs',
     'ROADMAP.md',
     'Track 4',
-    'Make Signal Drift in 15 minutes',
+    'Signal Drift in a few seconds',
   ]) {
     assert.ok(guide('upgrade').includes(text), `upgrade.md missing ${text}`);
   }

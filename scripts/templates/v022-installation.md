@@ -57,4 +57,4 @@ If the version is wrong, check PATH order or use the extracted binary's absolute
 
 `KARDYN_TELEMETRY=0` disables development telemetry for these commands. You can set it for your shell session with `export KARDYN_TELEMETRY=0` (PowerShell: `$env:KARDYN_TELEMETRY = "0"`). See [telemetry documentation](https://github.com/kardynlabs/kardyn-engine/blob/v0.22.0/docs/fingerprints-and-telemetry.md).
 
-Continue with [Make Signal Drift in 15 minutes](./make-signal-drift) or the [quickstart](./quickstart).
+Continue with [Signal Drift in a few seconds](./make-signal-drift) or the [quickstart](./quickstart).

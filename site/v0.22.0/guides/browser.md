@@ -82,4 +82,4 @@ The web suite runs a local race between a native UDP bot and a JavaScript WebSoc
 
 Automated checks use simulated Canvas. Physical GPU rendering was verified on AMD RDNA 2 (Chrome WebGPU and WebGL) and Apple M3 Pro (Chrome and Safari 26.6.2 WebGPU and WebGL), alongside Firefox Canvas fallback, Safari file-backed WAV decoding and separate-machine Linux-to-macOS Sparkshift crossplay over Tailscale. Audible speaker checks, graphical Firefox hardware WebGL and mobile browser verification remain open. Browser physics remains an approximation.
 
-See [Make Signal Drift in 15 minutes](./make-signal-drift), [upgrade notes](./upgrade), [Relay Arena](./relay-arena), [WAV streaming](./audio-streaming), [Signal Drift](./signal-drift), [export targets](./exports) and the [SDK reference](../api/).
+See [Signal Drift in a few seconds](./make-signal-drift), [upgrade notes](./upgrade), [Relay Arena](./relay-arena), [WAV streaming](./audio-streaming), [Signal Drift](./signal-drift), [export targets](./exports) and the [SDK reference](../api/).

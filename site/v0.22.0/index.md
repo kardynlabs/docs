@@ -8,7 +8,7 @@ The SDK and copied upstream fixtures are pinned to tag v0.22.0, commit `d515e23b
 
 | Goal | Guide |
 | --- | --- |
-| Build, customize, verify and publish Signal Drift in 15 minutes | [Make Signal Drift in 15 minutes](./guides/make-signal-drift) |
+| Build, customize, verify and publish Signal Drift in a few seconds | [Signal Drift in a few seconds](./guides/make-signal-drift) |
 | Understand upgrade and compatibility changes | [Upgrade](./guides/upgrade) |
 | Build and verify four-player `?ws=` crossplay | [Relay Arena](./guides/relay-arena) |
 | Build and verify the three-scene vertical slice | [Signal Drift](./guides/signal-drift) |
@@ -25,4 +25,4 @@ The SDK and copied upstream fixtures are pinned to tag v0.22.0, commit `d515e23b
 
 ## Project workflow
 
-Start with [Make Signal Drift in 15 minutes](./guides/make-signal-drift) to scaffold with `kardyn init my-game --template signal-drift`, customize scenes and gameplay, run deterministic 420-tick replays and publish a static web build. Follow [Relay Arena](./guides/relay-arena) to verify four-player `kardyn host` synchronization, deterministic bot backfill and 240-tick native-to-browser parity. Use [project validation](./guides/project-validation) to trace broken imports and assets, and see [v0.21.0](/v0.21.0/) for the previous release.
+Start with [Signal Drift in a few seconds](./guides/make-signal-drift) to scaffold with `kardyn init my-game --template signal-drift`, customize scenes and gameplay, run deterministic 420-tick replays and publish a static web build. Follow [Relay Arena](./guides/relay-arena) to verify four-player `kardyn host` synchronization, deterministic bot backfill and 240-tick native-to-browser parity. Use [project validation](./guides/project-validation) to trace broken imports and assets, and see [v0.21.0](/v0.21.0/) for the previous release.

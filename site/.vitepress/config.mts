@@ -32,8 +32,8 @@ export default defineConfig({
       { text: 'Learn', items: [
         { text: 'Released quickstarts', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
         ...(previews.length
-          ? [{ text: `In development (${previews[0].version})`, items: [{ text: 'Make Signal Drift in 15 minutes', link: '/guide/make-signal-drift' }] }]
-          : [{ text: 'Tutorials', items: [{ text: 'Make Signal Drift in 15 minutes', link: `/${versions[0].version}/guides/make-signal-drift` }] }])
+          ? [{ text: `In development (${previews[0].version})`, items: [{ text: 'Signal Drift in a few seconds', link: '/guide/make-signal-drift' }] }]
+          : [{ text: 'Tutorials', items: [{ text: 'Signal Drift in a few seconds', link: `/${versions[0].version}/guides/make-signal-drift` }] }])
       ] },
       { text: 'API', items: versions.map(({ version }) => ({ text: version, link: `/${version}/api/` })) },
       { text: 'Versions', items: [...versions.map(({ version }) => ({ text: version, link: `/${version}/` })), { text: 'Version policy', link: '/versions' }] },

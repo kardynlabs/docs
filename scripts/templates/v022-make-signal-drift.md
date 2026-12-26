@@ -1,6 +1,6 @@
-# Make Signal Drift in 15 minutes
+# Signal Drift in a few seconds
 
-Go from a blank directory to your own customized, deterministically verified, and web-published three-scene Kardyn game in under 15 minutes. Signal Drift uses plain-text TOML scenes, TypeScript gameplay rules, built-in primitives, and synthesized Web Audio cues. You do not need npm, a bundler, or external audio files to run or export it.
+Scaffold, customize, verify, and web-export a three-scene Kardyn game in a few seconds. Signal Drift uses plain-text TOML scenes, TypeScript gameplay rules, built-in primitives, and synthesized Web Audio cues. You do not need npm, a bundler, or external audio files to run or export it.
 
 ## 1. Install Kardyn
 

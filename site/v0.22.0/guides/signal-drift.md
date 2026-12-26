@@ -2,7 +2,7 @@
 
 Signal Drift (`examples/v0.22.0/signal-drift/` in this docs repo, `examples/signal-drift/` in the engine checkout, or scaffolded directly via `kardyn init my-game --template signal-drift`) exercises a complete three-scene Kardyn project across desktop and browser exports using built-in primitives and shared TypeScript modules.
 
-For a guided 15-minute tutorial that scaffolds, customizes, verifies and publishes your own variant, follow [Make Signal Drift in 15 minutes](./make-signal-drift).
+For a guided tutorial that scaffolds, customizes, verifies and publishes your own variant in a few seconds, follow [Signal Drift in a few seconds](./make-signal-drift).
 
 ## Starting a standalone project
 
@@ -62,4 +62,4 @@ KARDYN_TELEMETRY=0 kardyn host examples/v0.22.0/signal-drift --ws 127.0.0.1:4771
 
 Without `?ws=...`, the exported game stays offline and opens no network sockets. Keep the WebSocket listener on loopback or a trusted private network.
 
-Sources: [upstream Signal Drift walkthrough](https://github.com/kardynlabs/kardyn-engine/blob/v0.22.0/docs/signal-drift.md), [Signal Drift example](https://github.com/kardynlabs/kardyn-engine/tree/v0.22.0/examples/signal-drift), [Make Signal Drift in 15 minutes](./make-signal-drift), [browser player](./browser) and [hosted script sessions](./network-scripting).
+Sources: [upstream Signal Drift walkthrough](https://github.com/kardynlabs/kardyn-engine/blob/v0.22.0/docs/signal-drift.md), [Signal Drift example](https://github.com/kardynlabs/kardyn-engine/tree/v0.22.0/examples/signal-drift), [Signal Drift in a few seconds](./make-signal-drift), [browser player](./browser) and [hosted script sessions](./network-scripting).

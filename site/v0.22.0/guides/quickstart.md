@@ -19,7 +19,7 @@ On a headless machine, stop after the test. `--window` needs a display and compa
 
 ## Try a playable template
 
-To scaffold, customize, verify and web-publish a three-scene arcade game in under 15 minutes with `kardyn init my-game --template signal-drift`, follow [Make Signal Drift in 15 minutes](./make-signal-drift). For a four-player scripted arena with deterministic bots and `kardyn host` `?ws=` crossplay, follow [Relay Arena](./relay-arena). For a single-scene starter with walls, movement and scoring, follow [Relay Garden](./top-down-2d). To try the desktop mixer and language selector, open [Soundcheck](./soundcheck).
+To scaffold, customize, verify and web-publish a three-scene arcade game in a few seconds with `kardyn init my-game --template signal-drift`, follow [Signal Drift in a few seconds](./make-signal-drift). For a four-player scripted arena with deterministic bots and `kardyn host` `?ws=` crossplay, follow [Relay Arena](./relay-arena). For a single-scene starter with walls, movement and scoring, follow [Relay Garden](./top-down-2d). To try the desktop mixer and language selector, open [Soundcheck](./soundcheck).
 
 ## Know the files
 
@@ -37,4 +37,4 @@ The scaffold also includes development integration files. No npm package is need
 
 In `scene.toml`, change the player's render color to `[0.20, 0.82, 0.68, 1.0]`. Save while the window is open. Scene edits rebuild the simulation; script edits use transactional reload. A script syntax or evaluation error keeps the previous hooks running. Keep an eye on the terminal for errors.
 
-Next, follow [Make Signal Drift in 15 minutes](./make-signal-drift), [your first 2D project](./first-2d) or [your first 3D project](./first-3d). For failures, see [troubleshooting](./troubleshooting).
+Next, follow [Signal Drift in a few seconds](./make-signal-drift), [your first 2D project](./first-2d) or [your first 3D project](./first-3d). For failures, see [troubleshooting](./troubleshooting).

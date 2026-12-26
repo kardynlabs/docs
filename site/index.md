@@ -42,6 +42,6 @@ Play [native Sparkshift Crystal Race](/v0.22.0/guides/multiplayer) from the rele
 
 [Build and verify Relay Arena](/v0.22.0/guides/relay-arena) across offline bots and four-player `kardyn host` `?ws=` sessions. Explore [native macOS controller support](/v0.22.0/guides/input-profiles#native-controller-support) and [browser PCM WAV streaming](/v0.22.0/guides/audio-streaming), or read the [upgrade notes](/v0.22.0/guides/upgrade) for existing projects.
 
-## Make Signal Drift in 15 minutes
+## Signal Drift in a few seconds
 
-Follow [Make Signal Drift in 15 minutes](/v0.22.0/guides/make-signal-drift) to scaffold with `kardyn init my-game --template signal-drift`, customize scenes and gameplay, run deterministic 420-tick replays and publish a static web export, or read the [upgrade notes](/v0.22.0/guides/upgrade) for existing projects.
+Follow [Signal Drift in a few seconds](/v0.22.0/guides/make-signal-drift) to scaffold with `kardyn init my-game --template signal-drift`, customize scenes and gameplay, run deterministic 420-tick replays and publish a static web export, or read the [upgrade notes](/v0.22.0/guides/upgrade) for existing projects.

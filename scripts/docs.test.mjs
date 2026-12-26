@@ -98,7 +98,7 @@ test('v0.21.0 preview follows publication status and links to the versioned guid
   assert.ok(readFileSync('site/.vitepress/config.mts', 'utf8').includes(`'${route}'`));
 });
 
-test('Make Signal Drift in 15 minutes guide follows v0.22.0 publication status', () => {
+test('Signal Drift in a few seconds guide follows v0.22.0 publication status', () => {
   const route = '/guide/make-signal-drift';
   const guide = readFileSync(`site${route}.md`, 'utf8');
   const released = JSON.parse(readFileSync('vendor/v0.22.0/provenance.json', 'utf8')).status === 'released';
@@ -146,7 +146,7 @@ test('Make Signal Drift in 15 minutes guide follows v0.22.0 publication status',
     }
     return;
   }
-  assert.match(guide, /^# Make Signal Drift in 15 minutes\n\n\*\*In development for v0\.22\.0\.\*\* Published downloads and installers remain on \[v0\.21\.0\]\(\/v0\.21\.0\/guides\/installation\)\./);
+  assert.match(guide, /^# Signal Drift in a few seconds\n\n\*\*In development for v0\.22\.0\.\*\* Published downloads and installers remain on \[v0\.21\.0\]\(\/v0\.21\.0\/guides\/installation\)\./);
   assert.doesNotMatch(guide, /(?:https?:\/\/|\/releases\/download\/)[^\s)]*v0\.22\.0|KARDYN_VERSION=v0\.22\.0/i);
   for (const heading of headings) {
     assert.ok(guide.includes(heading), `make-signal-drift missing heading ${heading}`);
