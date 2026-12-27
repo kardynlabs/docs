@@ -200,9 +200,9 @@ test('tagged cutover is read-only in check mode, retryable, and preserves publis
   assert.doesNotMatch(html, /IN DEVELOPMENT · v0.24.0|In development \(v0.24.0\)/);
 
   const laterTag = 'v0.25.0';
-  const plans = JSON.parse(read('scripts/release-plans.json'));
-  plans[laterTag] = { previous: version, summary: 'Follow-on release fixture.', guides: {}, sources: [] };
-  write('scripts/release-plans.json', JSON.stringify(plans));
+  source('docs/streaming.md', '# Asset streaming\n');
+  source('docs/perf-gate.md', '# Performance checks\n');
+  write('site/guide/road-to-1-0.md', read('site/guide/road-to-1-0.md') + '\n## Planned milestones\n');
   source('sdk/kardyn.d.ts', taggedSdk);
   source('docs/target-validation.md', read(`vendor/${version}/target-validation.md`));
   source('Cargo.toml', `[workspace.package]\nversion = "${laterTag.slice(1)}"\n`);
@@ -211,6 +211,8 @@ test('tagged cutover is read-only in check mode, retryable, and preserves publis
   git('tag', laterTag, laterCommit);
   writeFileSync(releaseJson, JSON.stringify(publication(laterTag, laterCommit)));
   prepareRelease({ ...options, version: laterTag, tagCommit: laterCommit });
+  assert.ok(read('site/guide/road-to-1-0.md').includes('/v0.25.0/guides/upgrade'));
+  assert.match(read('site/v0.25.0/guides/streaming.md'), /Asset streaming/);
   const followOn = tree(docsRoot);
   for (const [path, digest] of Object.entries(after)) {
     if (/^(site\/(public\/sdk\/)?|examples\/|vendor\/)v\d+\./.test(path)) assert.equal(followOn[path], digest, path);

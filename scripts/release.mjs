@@ -275,6 +275,12 @@ function updateEntryPoints({ writes, readText, parse, version, previous, publica
       .replace('move back to the published CLI', `move back to ${previous}`)
       .replace('Target-aware preflight is in development. Run the check for each intended export target using the development CLI.', 'Run target-aware preflight for each intended export target.'));
   }
+  if (version === 'v0.25.0') {
+    const path = 'site/guide/road-to-1-0.md';
+    writes.set(path, readText(path)
+      .replace('## Planned milestones', '## Native recovery and scene assets\n\nRead the [v0.25.0 recovery guide](/v0.25.0/guides/upgrade) before testing an upgrade on a copy of your saves. Check [asset streaming](/v0.25.0/guides/streaming) when switching scenes.\n\n## Planned milestones')
+      .replace('Exercise recovery from failed upgrades and writes.', 'Verify recovery with representative projects on each supported desktop platform.'));
+  }
   writes.set('README.md', readText('README.md')
     .replace('**' + previous + '** is the current release.', `**${version}** is the current release.`)
     .replace(`Use the official ${previous} executable`, `Use the official ${version} executable`)

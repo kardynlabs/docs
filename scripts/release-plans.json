@@ -7,5 +7,13 @@
     },
     "sources": ["docs/upgrade-checks.md"],
     "publishesRoadmap": true
+  },
+  "v0.25.0": {
+    "previous": "v0.24.0",
+    "summary": "Recover interrupted native saves, check scene asset lifetimes and measure memory growth across repeated transitions.",
+    "guides": {
+      "streaming": "Asset streaming"
+    },
+    "sources": ["docs/perf-gate.md"]
   }
 }
