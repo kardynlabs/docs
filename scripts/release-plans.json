@@ -32,7 +32,7 @@
   },
   "v0.28.0": {
     "previous": "v0.27.0",
-    "summary": "Diagnose project and browser compatibility errors, check metadata migrations and compare SDK declarations.",
+    "summary": "Trace replay checkpoints, diagnose project errors, check metadata migrations and compare SDK declarations.",
     "guides": {},
     "sources": ["crates/kardyn-cli/src/project/doctor.rs", "crates/kardyn-cli/src/upgrade.rs"]
   }
