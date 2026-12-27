@@ -26,7 +26,7 @@
   },
   "v0.27.0": {
     "previous": "v0.26.0",
-    "summary": "Move exported games away from their source folders, verify web package contents and test standalone launches on each desktop.",
+    "summary": "Move exported games away from their source folders, verify 2D and 3D web packages and test standalone launches on each desktop.",
     "guides": {},
     "sources": ["scripts/check-desktop.py"]
   }
