@@ -38,20 +38,8 @@ test('example SDKs exactly match the pinned SDK', () => {
   }
 });
 
-test('the 1.0 roadmap documents the development CLI while release links stay on v0.23.0', () => {
+test('the 1.0 roadmap remains accessible from both entry points', () => {
   const route = '/guide/road-to-1-0';
-  const guide = readFileSync(`site${route}.md`, 'utf8');
-  assert.equal(latest, 'v0.23.0');
-  assert.ok(!documentedVersions.some(({ version }) => version === 'v0.24.0'));
-  assert.match(guide, /\*\*In development for v0\.24\.0\.\*\*/);
-  assert.ok(guide.includes('](/v0.23.0/guides/installation)'));
-  assert.doesNotMatch(guide, /KARDYN_VERSION=v0\.24\.0|\/releases\/(?:tag|download)\/v0\.24\.0/);
-  assert.deepEqual(guide.match(/^\.\/target\/debug\/kardyn .*$/gm), [
-    './target/debug/kardyn upgrade ./my-game',
-    './target/debug/kardyn upgrade ./my-game --apply',
-    './target/debug/kardyn validate ./my-game --target desktop',
-    './target/debug/kardyn validate ./my-game --target web',
-  ]);
   for (const page of ['site/index.md', 'site/versions.md']) {
     assert.ok(readFileSync(page, 'utf8').includes(`](${route})`), page);
   }
@@ -185,7 +173,6 @@ test('Third-Person 3D starter guide follows v0.23.0 publication status', () => {
   const route = '/guide/third-person-3d-starter';
   const guide = readFileSync(`site${route}.md`, 'utf8');
   const released = JSON.parse(readFileSync('vendor/v0.23.0/provenance.json', 'utf8')).status === 'released';
-  assert.equal(latest, released ? 'v0.23.0' : 'v0.22.0');
   assert.equal(versions.some(v => v.version === 'v0.23.0'), released);
   const sharedMarkers = [
     '--template third-person-3d',

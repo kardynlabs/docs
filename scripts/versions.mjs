@@ -18,9 +18,16 @@ const v020 = { ...v019, version: 'v0.20.0', examples: 'examples/v0.20.0', sdkPat
 const v021 = { ...v020, version: 'v0.21.0', examples: 'examples/v0.21.0', sdkPath: '/sdk/v0.21.0', status: 'released', extraExamples: [...v020.extraExamples, 'relay-arena'], guides: [['relay-arena', 'Relay Arena walkthrough'], ...v020.guides.map(([slug, label]) => [slug, label.replace('v0.20.0', 'v0.21.0')])] };
 const v022 = { ...v021, version: 'v0.22.0', examples: 'examples/v0.22.0', sdkPath: '/sdk/v0.22.0', status: v022Provenance.status, extraExamples: [...v021.extraExamples], guides: [['make-signal-drift', 'Signal Drift in a few seconds'], ...v021.guides.map(([slug, label]) => [slug, label.replace('v0.21.0', 'v0.22.0')])] };
 const v023 = { ...v022, version: 'v0.23.0', examples: 'examples/v0.23.0', sdkPath: '/sdk/v0.23.0', status: v023Provenance.status, extraExamples: [...v022.extraExamples], guides: [['third-person-3d-starter', 'Third-Person 3D Starter'], ...v022.guides.map(([slug, label]) => [slug, label.replace('v0.22.0', 'v0.23.0')])] };
+const published = JSON.parse(readFileSync(new URL('./published-releases.json', import.meta.url), 'utf8')).map(entry => {
+  const provenance = JSON.parse(readFileSync(new URL(`../vendor/${entry.version}/provenance.json`, import.meta.url), 'utf8'));
+  if (provenance.status !== 'released' || provenance.tag !== entry.version || provenance.publication?.tag !== entry.version) {
+    throw new Error(`Missing published provenance for ${entry.version}`);
+  }
+  return { ...entry, examples: `examples/${entry.version}`, sdkPath: `/sdk/${entry.version}`, status: 'released' };
+});
 const staged = [v023, v022];
 export const previews = staged.filter(v => v.status !== 'released');
-export const versions = [...staged.filter(v => v.status === 'released'), v021, v020, v019, v018, ...priorVersions];
+export const versions = [...published, ...staged.filter(v => v.status === 'released'), v021, v020, v019, v018, ...priorVersions];
 export const documentedVersions = [...previews, ...versions];
 export const latest = versions[0].version;
 export const exampleNames = ['first-2d', 'first-3d', 'systems'];

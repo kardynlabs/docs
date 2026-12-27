@@ -1,0 +1,11 @@
+{
+  "v0.24.0": {
+    "previous": "v0.23.0",
+    "summary": "Preview an optional project metadata upgrade, preserve the project ID and check desktop and web targets before exporting.",
+    "guides": {
+      "target-validation": "Target validation"
+    },
+    "sources": ["docs/upgrade-checks.md"],
+    "publishesRoadmap": true
+  }
+}

@@ -5,6 +5,7 @@ import { documentedVersions as versions, latest, exampleNames } from './versions
 const version = process.env.KARDYN_VERSION || latest;
 const release = versions.find(v => v.version === version);
 if (!release) throw new Error('Choose a documented KARDYN_VERSION');
+const hasWorkflowSince = minimum => versions.indexOf(release) <= versions.findIndex(v => v.version === minimum);
 const { examples, extraExamples = [] } = release;
 const binary = process.env.KARDYN_BIN;
 if (!binary) throw new Error('Set KARDYN_BIN to an absolute path to the matching official executable.');
@@ -51,7 +52,7 @@ if (extraExamples.includes('soundcheck-2d')) {
     if (!snapshot.hud.some(item => item.text === expected)) throw new Error(`Missing ${expected} in ${scene}`);
   }
 }
-if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version)) {
+if (hasWorkflowSince('v0.19.0')) {
   const project = `${examples}/relay-garden`;
   const replay = `${project}/replay.json`;
   const out = '.verification/relay-garden';
@@ -113,7 +114,7 @@ if (extraExamples.includes('signal-drift')) {
   }
   console.log('PASS: Signal Drift multi-scene validation, 420-tick replay, bundle, native and web export');
 }
-if (['v0.22.0', 'v0.23.0'].includes(version)) {
+if (hasWorkflowSince('v0.22.0')) {
   const out = '.verification/signal-drift-template';
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -159,7 +160,7 @@ if (['v0.22.0', 'v0.23.0'].includes(version)) {
   }
   console.log('PASS: kardyn init --template signal-drift smoke check, replay and web export');
 }
-if (version === 'v0.23.0') {
+if (hasWorkflowSince('v0.23.0')) {
   const out = '.verification/third-person-3d-template';
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });

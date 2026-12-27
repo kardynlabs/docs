@@ -78,6 +78,53 @@ The v0.18.0 SDK, license and copied fixtures are pinned to engine commit `1301f9
 
 The version registry in `scripts/versions.mjs` drives API generation, navigation, example checks and SDK downloads. Each API index includes its SDK digest and pinned source links. Download the current SDK from `/sdk/v0.23.0/`.
 
+## Publish v0.24.0 or a later docs release
+
+Start after the stable engine release and its assets are public. From `docs/`, save the official GitHub REST response and verify the local tag against the official remote. The tag lookup below handles annotated and lightweight tags. A fetch that reports a conflicting tag requires investigation before proceeding.
+
+```sh
+release_tag=v0.24.0
+release_json="$(mktemp)"
+engine_repo=https://github.com/kardynlabs/kardyn-engine.git
+gh api "repos/kardynlabs/kardyn-engine/releases/tags/$release_tag" > "$release_json"
+git -C ../kardyn-engine fetch "$engine_repo" "refs/tags/$release_tag:refs/tags/$release_tag"
+tag_commit="$(git ls-remote "$engine_repo" "refs/tags/$release_tag" "refs/tags/$release_tag^{}" |
+  awk '$2 ~ /\^\{\}$/ { peeled=$1; next } { tag=$1 } END { if (peeled) print peeled; else if (tag) print tag; else exit 1 }')"
+
+node scripts/release.mjs --version "$release_tag" --tag-commit "$tag_commit" --release-json "$release_json" --check
+node scripts/release.mjs --version "$release_tag" --tag-commit "$tag_commit" --release-json "$release_json"
+
+npm test
+DOCS_BASE=/ npm run build
+DOCS_BASE=/ npm run test:build
+DOCS_BASE=/docs/ npm run build
+DOCS_BASE=/docs/ npm run test:build
+KARDYN_VERSION="$release_tag" KARDYN_BIN=/absolute/path/to/released/kardyn npm run test:engine
+```
+
+The script works offline with the saved response and verified tag commit. It checks publication status, timestamp and the 15 uploaded assets. It reads the SDK, license, guides and fixture sources from Git objects, generates the versioned reference and downloads, and switches the release entry points. `--check` plans the cutover without writing. Pass `--engine-root /absolute/path/to/checkout` to use a different local engine checkout. Use `prepareRelease` with a separate `docsRoot` for isolated tests.
+
+For v0.24.0, the engine tag must include `docs/v0.24.0.md`, `docs/target-validation.md` and `docs/upgrade-checks.md`. Run the tagged engine's cross-version checks with the released v0.23.0 and v0.24.0 executables.
+
+```sh
+python3 /absolute/path/to/v0.24.0-engine-checkout/scripts/check-upgrade.py \
+  --baseline /absolute/path/to/v0.23.0/kardyn \
+  --candidate /absolute/path/to/v0.24.0/kardyn --negative
+```
+
+For later releases, add a plan in `scripts/release-plans.json` with the previous stable version, a release summary, and any additional tagged guide names and source paths. The matching `docs/<tag>.md` supplies the upgrade guide. Review inherited Markdown and fixture transformations against the new engine, including its install commands and asset layout. Review the generated diff before publishing.
+
+After updating the landing page to the matching release, run these commands from `website/` against the `/docs/` build above.
+
+```sh
+npm run build
+npm run check:links -- --local --docs
+```
+
+Deploy the docs first. Run `npm run check:links` from `website/` against the published URLs before deploying the landing page.
+
+Use the historical snapshot commands below from their corresponding docs checkouts. Those scripts also set the current release for their own checkout.
+
 ## Refresh the v0.23.0 release snapshot
 
 The v0.23.0 engine checks verify `kardyn init <dir> --template third-person-3d` (scaffolding, `--mode 2d` rejection, overwrite protection, `tsconfig.json` `allowImportingTsExtensions`, `validate --affected-by abilities.ts`, all five bundled replays including `combat.json`, `abilities.json`, and `ability-drill.json --ticks 390`, compact entity/tag-filtered `inspect`, and native export) alongside Signal Drift, Relay Arena, and Relay Garden checks.

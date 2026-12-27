@@ -16,13 +16,12 @@ const relayReplay = JSON.parse(read(`examples/${version}/relay-garden/replay.jso
 const signalDriftReplay = JSON.parse(read(`examples/${version}/signal-drift/replay.json`));
 const relayArenaReplay = JSON.parse(read(`examples/${version}/relay-arena/replay.json`));
 
-test('v0.23.0 provenance controls the default release, navigation and installation', () => {
+test('v0.23.0 provenance controls its release navigation and installation', () => {
   assert.equal(provenance.version, version);
-  assert.equal(documentedVersions[0].version, version);
+  assert.ok(documentedVersions.some(v => v.version === version));
   assert.equal(versions[0].version, latest);
   assert.equal(versions.some(v => v.version === version), released);
-  assert.deepEqual(previews.map(v => v.version), released ? [] : [version]);
-  assert.equal(latest, released ? version : 'v0.22.0');
+  assert.equal(previews.some(v => v.version === version), !released);
   assert.ok(read('site/index.md').includes(`link: /${latest}/guides/quickstart`));
   assert.ok(read('site/versions.md').includes(`**Kardyn ${latest}**`));
   if (released) {
@@ -212,6 +211,15 @@ test('offline tag cutover is repeatable, preserves older trees, switches every e
       });
     }
     symlinkSync(resolve('node_modules'), join(temp, 'node_modules'));
+    const registryPath = 'scripts/published-releases.json';
+    const newer = JSON.parse(local(registryPath)).map(entry => entry.version);
+    writeFileSync(join(temp, registryPath), '[]\n');
+    if (newer.length) {
+      for (const path of ['site/index.md', 'site/versions.md', 'README.md']) {
+        const content = local(path).split('\n').filter(line => !newer.some(tag => line.startsWith(`- [${tag}]`))).join('\n');
+        writeFileSync(join(temp, path), content.replaceAll(latest, version));
+      }
+    }
     writeFileSync(join(temp, provenancePath), JSON.stringify({ version, status: 'development' }));
     const releaseJson = join(temp, 'published-release.json');
     writeFileSync(releaseJson, JSON.stringify(fixtureRelease()));
