@@ -64,7 +64,7 @@ function* files(dir, prefix = '') {
 }
 
 function renderSourceGuide(body, source, version, localLinks, readSource) {
-  return body.trimEnd().replace(/\]\((\.{1,2}\/)?([\w./-]+\.md)(#[^\s)]*)?\)/g, (_, prefix = '', path, fragment = '') => {
+  return body.trimEnd().replace(/\]\((\.{1,2}\/)?([\w./-]+\.(?:md|rs|py))(#[^\s)]*)?\)/g, (_, prefix = '', path, fragment = '') => {
     const file = path.startsWith('/') ? path.slice(1) : posix.join(posix.dirname(source), prefix + path);
     const target = file + fragment;
     if (localLinks.has(target)) return `](${localLinks.get(target)})`;

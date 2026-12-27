@@ -200,7 +200,9 @@ test('tagged cutover is read-only in check mode, retryable, and preserves publis
   assert.doesNotMatch(html, /IN DEVELOPMENT · v0.24.0|In development \(v0.24.0\)/);
 
   const laterTag = 'v0.25.0';
-  source('docs/streaming.md', '# Asset streaming\n');
+  source('scripts/measure.py', '# Measurement fixture\n');
+  source('crates/measure.rs', '// Measurement fixture\n');
+  source('docs/streaming.md', '# Asset streaming\n[script](../scripts/measure.py) and [example](../crates/measure.rs)\n');
   source('docs/perf-gate.md', '# Performance checks\n');
   write('site/guide/road-to-1-0.md', read('site/guide/road-to-1-0.md') + '\n## Planned milestones\n');
   source('sdk/kardyn.d.ts', taggedSdk);
@@ -213,6 +215,9 @@ test('tagged cutover is read-only in check mode, retryable, and preserves publis
   prepareRelease({ ...options, version: laterTag, tagCommit: laterCommit });
   assert.ok(read('site/guide/road-to-1-0.md').includes('/v0.25.0/guides/upgrade'));
   assert.match(read('site/v0.25.0/guides/streaming.md'), /Asset streaming/);
+  for (const file of ['scripts/measure.py', 'crates/measure.rs']) {
+    assert.ok(read('site/v0.25.0/guides/streaming.md').includes(`${repository}/blob/${laterTag}/${file}`));
+  }
   const followOn = tree(docsRoot);
   for (const [path, digest] of Object.entries(after)) {
     if (/^(site\/(public\/sdk\/)?|examples\/|vendor\/)v\d+\./.test(path)) assert.equal(followOn[path], digest, path);
