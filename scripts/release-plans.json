@@ -15,5 +15,13 @@
       "streaming": "Asset streaming"
     },
     "sources": ["docs/perf-gate.md"]
+  },
+  "v0.26.0": {
+    "previous": "v0.25.0",
+    "summary": "Compare CPU and GPU timings across builds, check replay outcomes and test scenes with 4,096 entities.",
+    "guides": {
+      "perf-gate": "Performance and memory checks"
+    },
+    "sources": ["docs/profiling.md", "docs/instance-passes.md", "docs/benchmarks/stress-scenes.md"]
   }
 }

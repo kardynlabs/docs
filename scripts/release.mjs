@@ -281,6 +281,10 @@ function updateEntryPoints({ writes, readText, parse, version, previous, publica
       .replace('## Planned milestones', '## Native recovery and scene assets\n\nRead the [v0.25.0 recovery guide](/v0.25.0/guides/upgrade) before testing an upgrade on a copy of your saves. Check [asset streaming](/v0.25.0/guides/streaming) when switching scenes.\n\n## Planned milestones')
       .replace('Exercise recovery from failed upgrades and writes.', 'Verify recovery with representative projects on each supported desktop platform.'));
   }
+  if (version === 'v0.26.0') {
+    const path = 'site/guide/road-to-1-0.md';
+    writes.set(path, readText(path).replace('## Planned milestones', '## Performance checks\n\nUse the [benchmark guide](/v0.26.0/guides/perf-gate) to compare builds on the same machine. The [v0.26.0 measurements](/v0.26.0/guides/upgrade) cover CPU simulation, offscreen rendering and GPU timings on one Linux system.\n\n## Planned milestones'));
+  }
   writes.set('README.md', readText('README.md')
     .replace('**' + previous + '** is the current release.', `**${version}** is the current release.`)
     .replace(`Use the official ${previous} executable`, `Use the official ${version} executable`)
