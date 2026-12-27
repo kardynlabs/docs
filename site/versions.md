@@ -2,6 +2,8 @@
 
 The default entry point documents **Kardyn v0.23.0**. Guides and reference pages stay under their release paths. The root is an entry point, not an unversioned API contract.
 
+[The path to Kardyn 1.0](/guide/road-to-1-0) tracks v0.24.0 in development and the planned milestones.
+
 - [v0.23.0](./v0.23.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.23.0)
 - [v0.22.0](./v0.22.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.22.0)
 - [v0.21.0](./v0.21.0/) · [Official release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.21.0)

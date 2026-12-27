@@ -265,9 +265,11 @@ test('offline tag cutover is repeatable, preserves older trees, switches every e
     assert.equal(local('site/versions.md').split('- [v0.23.0]').length, 2);
     assert.match(local('README.md'), /\*\*v0\.23\.0\*\* is the current release/);
     assert.ok(local('README.md').includes(commit));
+    for (const path of ['site/index.md', 'site/versions.md']) {
+      assert.doesNotMatch(local(path), /In development for v0\.23\.0|\/guide\/third-person-3d-starter/, path);
+      assert.ok(local(path).includes('](/guide/road-to-1-0)'), path);
+    }
     for (const path of [
-      'site/index.md',
-      'site/versions.md',
       'site/guide/third-person-3d-starter.md',
       'site/v0.23.0/index.md',
       'site/v0.23.0/guides/third-person-3d-starter.md',

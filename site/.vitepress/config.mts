@@ -4,6 +4,7 @@ import { versions, documentedVersions, previews } from '../../scripts/versions.m
 const base = process.env.DOCS_BASE || '/';
 if (!base.startsWith('/') || !base.endsWith('/')) throw new Error('DOCS_BASE must start and end with /');
 const latestRelease = versions[0];
+const roadmapGuide = { text: 'The path to Kardyn 1.0', link: '/guide/road-to-1-0' };
 const previewGuideLinks = {
   'v0.23.0': { text: 'Third-Person 3D Starter', link: '/guide/third-person-3d-starter' },
   'v0.22.0': { text: 'Signal Drift in a few seconds', link: '/guide/make-signal-drift' },
@@ -26,6 +27,7 @@ const sidebar = {
     ]];
   })),
   '/guide/': [
+    { text: 'IN DEVELOPMENT · v0.24.0', items: [roadmapGuide] },
     ...previews.map(({ version }) => ({
       text: `IN DEVELOPMENT · ${version}`,
       items: [
@@ -69,6 +71,7 @@ export default defineConfig({
       { text: 'Learn', items: [
         { text: 'Released quickstarts', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
         ...(tutorialItems.length ? [{ text: 'Tutorials', items: tutorialItems }] : []),
+        { text: 'In development (v0.24.0)', items: [roadmapGuide] },
         ...previews.map(({ version }) => ({
           text: `In development (${version})`,
           items: [

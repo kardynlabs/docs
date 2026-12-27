@@ -26,6 +26,10 @@ features:
     linkText: Install v0.23.0
 ---
 
+## v0.24.0 in development
+
+The [path to Kardyn 1.0](/guide/road-to-1-0) covers candidate platform support, previews for project upgrades and preflight checks for desktop and web exports.
+
 ## Multiplayer and browser exports
 
 Play [native Sparkshift Crystal Race](/v0.23.0/guides/multiplayer) from the released desktop archive. The published single-player [Sparkshift maze demo](https://kardynlabs.github.io/website/demo/sparkshift/) is a separate game. Read the [v0.23.0 browser guide](/v0.23.0/guides/browser) for export, renderer and crossplay limits.

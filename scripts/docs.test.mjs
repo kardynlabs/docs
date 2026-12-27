@@ -38,6 +38,25 @@ test('example SDKs exactly match the pinned SDK', () => {
   }
 });
 
+test('the 1.0 roadmap documents the development CLI while release links stay on v0.23.0', () => {
+  const route = '/guide/road-to-1-0';
+  const guide = readFileSync(`site${route}.md`, 'utf8');
+  assert.equal(latest, 'v0.23.0');
+  assert.ok(!documentedVersions.some(({ version }) => version === 'v0.24.0'));
+  assert.match(guide, /\*\*In development for v0\.24\.0\.\*\*/);
+  assert.ok(guide.includes('](/v0.23.0/guides/installation)'));
+  assert.doesNotMatch(guide, /KARDYN_VERSION=v0\.24\.0|\/releases\/(?:tag|download)\/v0\.24\.0/);
+  assert.deepEqual(guide.match(/^\.\/target\/debug\/kardyn .*$/gm), [
+    './target/debug/kardyn upgrade ./my-game',
+    './target/debug/kardyn upgrade ./my-game --apply',
+    './target/debug/kardyn validate ./my-game --target desktop',
+    './target/debug/kardyn validate ./my-game --target web',
+  ]);
+  for (const page of ['site/index.md', 'site/versions.md']) {
+    assert.ok(readFileSync(page, 'utf8').includes(`](${route})`), page);
+  }
+});
+
 test('Relay Garden workflow follows publication status and links to the versioned guides', () => {
   const route = '/guide/workflow-preview';
   const preview = readFileSync(`site${route}.md`, 'utf8');
