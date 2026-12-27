@@ -1,5 +1,148 @@
 [
   {
+    "version": "v0.26.0",
+    "guides": [
+      [
+        "perf-gate",
+        "Performance and memory checks"
+      ],
+      [
+        "streaming",
+        "Asset streaming"
+      ],
+      [
+        "target-validation",
+        "Target validation"
+      ],
+      [
+        "third-person-3d-starter",
+        "Third-Person 3D Starter"
+      ],
+      [
+        "make-signal-drift",
+        "Signal Drift in a few seconds"
+      ],
+      [
+        "relay-arena",
+        "Relay Arena walkthrough"
+      ],
+      [
+        "signal-drift",
+        "Signal Drift walkthrough"
+      ],
+      [
+        "browser",
+        "Browser player"
+      ],
+      [
+        "multiplayer",
+        "Native multiplayer & Sparkshift"
+      ],
+      [
+        "network-scripting",
+        "Hosted script sessions"
+      ],
+      [
+        "upgrade",
+        "Upgrade to v0.26.0"
+      ],
+      [
+        "top-down-2d",
+        "Relay Garden starter"
+      ],
+      [
+        "soundcheck",
+        "Soundcheck walkthrough"
+      ],
+      [
+        "menu-controls",
+        "Native menu controls"
+      ],
+      [
+        "input-profiles",
+        "Input profiles"
+      ],
+      [
+        "audio-mixing",
+        "Audio mixing"
+      ],
+      [
+        "audio-streaming",
+        "WAV streaming"
+      ],
+      [
+        "text-input",
+        "Text input"
+      ],
+      [
+        "localization",
+        "Localization"
+      ],
+      [
+        "caldera",
+        "Caldera walkthrough"
+      ],
+      [
+        "terrain",
+        "Heightfield terrain"
+      ],
+      [
+        "quality",
+        "Graphics quality"
+      ],
+      [
+        "profiling",
+        "Frame profiling"
+      ],
+      [
+        "architecture",
+        "Native architecture"
+      ],
+      [
+        "animation-mixing",
+        "Animation mixing & layers"
+      ],
+      [
+        "ik",
+        "Foot placement & IK"
+      ],
+      [
+        "animation-motion",
+        "Root motion & cues"
+      ],
+      [
+        "impacts",
+        "Physics & impact lab"
+      ],
+      [
+        "scene-transitions",
+        "Scene transitions"
+      ],
+      [
+        "citadel",
+        "Citadel walkthrough"
+      ],
+      [
+        "project-validation",
+        "Project validation"
+      ],
+      [
+        "save-compatibility",
+        "Saves & initialization"
+      ]
+    ],
+    "extraExamples": [
+      "network-offline",
+      "impact-lab",
+      "initialization",
+      "caldera",
+      "relay-garden",
+      "soundcheck-2d",
+      "signal-drift",
+      "relay-arena"
+    ]
+  },
+  {
     "version": "v0.25.0",
     "guides": [
       [

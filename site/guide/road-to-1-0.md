@@ -47,6 +47,10 @@ kardyn validate ./my-game --target web
 
 Read the [v0.25.0 recovery guide](/v0.25.0/guides/upgrade) before testing an upgrade on a copy of your saves. Check [asset streaming](/v0.25.0/guides/streaming) when switching scenes.
 
+## Performance checks
+
+Use the [benchmark guide](/v0.26.0/guides/perf-gate) to compare builds on the same machine. The [v0.26.0 measurements](/v0.26.0/guides/upgrade) cover CPU simulation, offscreen rendering and GPU timings on one Linux system.
+
 ## Planned milestones
 
 1. Verify recovery with representative projects on each supported desktop platform.
