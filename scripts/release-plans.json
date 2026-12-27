@@ -29,5 +29,11 @@
     "summary": "Move exported games away from their source folders, verify 2D and 3D web packages and test standalone launches on each desktop.",
     "guides": {},
     "sources": ["scripts/check-desktop.py"]
+  },
+  "v0.28.0": {
+    "previous": "v0.27.0",
+    "summary": "Diagnose project and browser compatibility errors, check metadata migrations and compare SDK declarations.",
+    "guides": {},
+    "sources": ["crates/kardyn-cli/src/project/doctor.rs", "crates/kardyn-cli/src/upgrade.rs"]
   }
 }
