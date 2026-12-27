@@ -43,9 +43,13 @@ kardyn validate ./my-game --target web
 2. Use [headless tests and replays](/v0.24.0/guides/testing) for representative 2D and 3D gameplay. Compare the same scene, seed, inputs and expected outcomes before and after the upgrade.
 3. Follow the [export workflow](/v0.24.0/guides/exports) and smoke-test each intended build. Check startup, controls, rendering, audio and saving and reloading progress. Run browser checks in the browser even when the native replay passes.
 
+## Native recovery and scene assets
+
+Read the [v0.25.0 recovery guide](/v0.25.0/guides/upgrade) before testing an upgrade on a copy of your saves. Check [asset streaming](/v0.25.0/guides/streaming) when switching scenes.
+
 ## Planned milestones
 
-1. Exercise recovery from failed upgrades and writes.
+1. Verify recovery with representative projects on each supported desktop platform.
 2. Measure performance, expand platform testing and refine developer tooling.
 3. Get external developers to validate the workflow on their own projects.
 4. Use the beta to resolve compatibility issues and the release candidate to verify packages and upgrade paths before 1.0.

@@ -1,0 +1,9 @@
+{
+  "scene": "first-2d",
+  "seed": 1,
+  "fixed_dt": 0.016666668,
+  "frames": [
+    { "tick": 2, "keys_down": ["KeyD"] },
+    { "tick": 8, "keys_down": [] }
+  ]
+}
