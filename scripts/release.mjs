@@ -285,6 +285,10 @@ function updateEntryPoints({ writes, readText, parse, version, previous, publica
     const path = 'site/guide/road-to-1-0.md';
     writes.set(path, readText(path).replace('## Planned milestones', '## Performance checks\n\nUse the [benchmark guide](/v0.26.0/guides/perf-gate) to compare builds on the same machine. The [v0.26.0 measurements](/v0.26.0/guides/upgrade) cover CPU simulation, offscreen rendering and GPU timings on one Linux system.\n\n## Planned milestones'));
   }
+  if (version === 'v0.27.0') {
+    const path = 'site/guide/road-to-1-0.md';
+    writes.set(path, readText(path).replace('## Planned milestones', '## Platform checks\n\nUse the [desktop packaging guide](/v0.27.0/guides/upgrade) to test relocated exports and the [browser guide](/v0.27.0/guides/browser) for runtime checks.\n\n## Planned milestones'));
+  }
   writes.set('README.md', readText('README.md')
     .replace('**' + previous + '** is the current release.', `**${version}** is the current release.`)
     .replace(`Use the official ${previous} executable`, `Use the official ${version} executable`)

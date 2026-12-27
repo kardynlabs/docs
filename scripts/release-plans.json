@@ -23,5 +23,11 @@
       "perf-gate": "Performance and memory checks"
     },
     "sources": ["docs/profiling.md", "docs/instance-passes.md", "docs/benchmarks/stress-scenes.md"]
+  },
+  "v0.27.0": {
+    "previous": "v0.26.0",
+    "summary": "Move exported games away from their source folders, verify web package contents and test standalone launches on each desktop.",
+    "guides": {},
+    "sources": ["scripts/check-desktop.py"]
   }
 }
