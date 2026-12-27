@@ -293,6 +293,10 @@ function updateEntryPoints({ writes, readText, parse, version, previous, publica
     const path = 'site/guide/road-to-1-0.md';
     writes.set(path, readText(path).replace('## Planned milestones', '## Project diagnostics\n\nTrace replay checkpoints and run the [project checks](/v0.28.0/guides/upgrade) before export to find broken dependencies and review the SDK and project metadata.\n\n## Planned milestones'));
   }
+  if (version === 'v0.29.0') {
+    const path = 'site/guide/road-to-1-0.md';
+    writes.set(path, readText(path).replace('## Planned milestones', '## Project validation\n\nFollow the [project validation guide](/v0.29.0/guides/upgrade) to exercise desktop exports and record separate results for replay, memory and hands-on testing.\n\n## Planned milestones'));
+  }
   writes.set('README.md', readText('README.md')
     .replace('**' + previous + '** is the current release.', `**${version}** is the current release.`)
     .replace(`Use the official ${previous} executable`, `Use the official ${version} executable`)

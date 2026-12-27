@@ -35,5 +35,11 @@
     "summary": "Trace replay checkpoints, diagnose project errors, check metadata migrations and compare SDK declarations.",
     "guides": {},
     "sources": ["crates/kardyn-cli/src/project/doctor.rs", "crates/kardyn-cli/src/upgrade.rs"]
+  },
+  "v0.29.0": {
+    "previous": "v0.28.0",
+    "summary": "Repeat full 2D and 3D playthroughs, check relocated builds and track memory during extended simulations.",
+    "guides": {},
+    "sources": ["scripts/check-production.py", "crates/kardyn-runtime/examples/scene_soak.rs"]
   }
 }
