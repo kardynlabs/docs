@@ -51,6 +51,10 @@ Read the [v0.25.0 recovery guide](/v0.25.0/guides/upgrade) before testing an upg
 
 Use the [benchmark guide](/v0.26.0/guides/perf-gate) to compare builds on the same machine. The [v0.26.0 measurements](/v0.26.0/guides/upgrade) cover CPU simulation, offscreen rendering and GPU timings on one Linux system.
 
+## Platform checks
+
+Use the [desktop packaging guide](/v0.27.0/guides/upgrade) to test relocated exports and the [browser guide](/v0.27.0/guides/browser) for runtime checks.
+
 ## Planned milestones
 
 1. Verify recovery with representative projects on each supported desktop platform.

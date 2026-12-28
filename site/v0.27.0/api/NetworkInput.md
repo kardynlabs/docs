@@ -1,0 +1,21 @@
+---
+title: NetworkInput
+---
+
+# NetworkInput
+
+v0.27.0 · [SDK source](https://github.com/kardynlabs/kardyn-engine/blob/v0.27.0/sdk/kardyn.d.ts#L971)
+
+Host-supplied data for one fixed tick. No transport is exposed to scripts.
+
+## buttons
+
+```ts
+buttons: number;
+```
+
+## axes
+
+```ts
+axes: [number, number];
+```

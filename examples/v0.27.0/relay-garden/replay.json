@@ -1,0 +1,23 @@
+{
+  "fixed_dt": 0.016666668,
+  "frames": [
+    {
+      "keys_down": [
+        "KeyD"
+      ],
+      "tick": 1
+    },
+    {
+      "keys_down": [
+        "ArrowUp"
+      ],
+      "tick": 31
+    },
+    {
+      "keys_down": [],
+      "tick": 61
+    }
+  ],
+  "scene": "relay-garden",
+  "seed": 1
+}

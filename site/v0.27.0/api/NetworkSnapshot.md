@@ -1,0 +1,35 @@
+---
+title: NetworkSnapshot
+---
+
+# NetworkSnapshot
+
+v0.27.0 · [SDK source](https://github.com/kardynlabs/kardyn-engine/blob/v0.27.0/sdk/kardyn.d.ts#L973)
+
+## online
+
+```ts
+online: boolean;
+```
+
+## tick
+
+```ts
+tick: number;
+```
+
+## localPlayerId
+
+```ts
+localPlayerId: number | null;
+```
+
+## players
+
+```ts
+players: NetworkPlayerInput[];
+```
+
+## Related types
+
+[NetworkPlayerInput](./NetworkPlayerInput)
