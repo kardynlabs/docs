@@ -1,0 +1,394 @@
+{
+  "version": "v0.28.0",
+  "status": "released",
+  "tag": "v0.28.0",
+  "commit": "5a1408e71f5a77021d97f973657d6d80f7e12314",
+  "publication": {
+    "tag": "v0.28.0",
+    "url": "https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.28.0",
+    "published_at": "2026-12-28T13:31:06Z",
+    "assets": [
+      {
+        "name": "kardyn-release.pub",
+        "size": 32,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-release.pub"
+      },
+      {
+        "name": "kardyn-v0.28.0-aarch64-apple-darwin.sig",
+        "size": 64,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-aarch64-apple-darwin.sig"
+      },
+      {
+        "name": "kardyn-v0.28.0-aarch64-apple-darwin.tar.gz",
+        "size": 45845382,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-aarch64-apple-darwin.tar.gz"
+      },
+      {
+        "name": "kardyn-v0.28.0-aarch64-apple-darwin.tar.gz.sha256",
+        "size": 109,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-aarch64-apple-darwin.tar.gz.sha256"
+      },
+      {
+        "name": "kardyn-v0.28.0-wasm32.tar.gz",
+        "size": 733745,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-wasm32.tar.gz"
+      },
+      {
+        "name": "kardyn-v0.28.0-wasm32.tar.gz.sha256",
+        "size": 95,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-wasm32.tar.gz.sha256"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-apple-darwin.sig",
+        "size": 64,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-apple-darwin.sig"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-apple-darwin.tar.gz",
+        "size": 47234260,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-apple-darwin.tar.gz"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-apple-darwin.tar.gz.sha256",
+        "size": 108,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-apple-darwin.tar.gz.sha256"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-pc-windows-msvc.sig",
+        "size": 64,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-pc-windows-msvc.sig"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-pc-windows-msvc.zip",
+        "size": 46695868,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-pc-windows-msvc.zip"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-pc-windows-msvc.zip.sha256",
+        "size": 108,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-pc-windows-msvc.zip.sha256"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-unknown-linux-gnu.sig",
+        "size": 64,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-unknown-linux-gnu.sig"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-unknown-linux-gnu.tar.gz",
+        "size": 51611027,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-unknown-linux-gnu.tar.gz"
+      },
+      {
+        "name": "kardyn-v0.28.0-x86_64-unknown-linux-gnu.tar.gz.sha256",
+        "size": 113,
+        "url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.28.0/kardyn-v0.28.0-x86_64-unknown-linux-gnu.tar.gz.sha256"
+      }
+    ]
+  },
+  "previous": "v0.27.0",
+  "source": "Verified engine Git tag v0.28.0. Upstream files read from Git objects.",
+  "sha256": {
+    "sdk/kardyn.d.ts": "ebc6b968feb17e75128e443c37a09706ab9e4337642404ca9c9d8860ad02496a",
+    "LICENSE": "4c0c8dd5b578c90cce5890d1aeceaebadcd5fc877882a81ea24ec3bc9a64f885",
+    "install.sh": "bdf074cdb0fc76315654f1d85844101a7bf9445c82b8e9b0bb718b6f2b278012",
+    "install.ps1": "6abad8293029359ba88cbe2a50713a180322b65a4037a420aaa66376293c935d",
+    "docs/v0.28.0.md": "7d662b848923af19d426e1a6ef85ba067d331f1d4600d82d9125ccbfce88d6ba",
+    "docs/multiplayer.md": "ac541b4b2c843bc21ac13494e56bfad10146825b121460f0bb8d90db34688a8a",
+    "docs/network-scripting.md": "7cc6de608ef53d461e3b9e964b75bc34a66cac2c85ca521a73e4b7c0a9b4f398",
+    "examples/sanctuary-3d/caldera.toml": "0d1d591294e253b136a7549bbde95dc6b1de996c4f883adfba7aa1e20c8c2495",
+    "examples/sanctuary-3d/caldera.ts": "00314856142321af349c6ee101cfb4d50fc038df4052b9ce5d512cee48409844",
+    "examples/sanctuary-3d/assets/twilight_skybox.png": "946ea60b171fef8cf91af0696d7de5fb36b13267ab170942fe8c98a68fcffb43",
+    "examples/third-person-3d/impact.toml": "9f6f2c32ca3a71002f73b882254b276f9221c99c7918a0d6426ec6ea3fa96855",
+    "examples/third-person-3d/impact.ts": "8cd4d3cdbf30a5984bb2bc5732fe4e431693933fea9596f31331ca430ca27f2f",
+    "examples/third-person-3d/assets/courier.glb": "0824ca5716d72d22a3131954691adef08887eab2438569c7b5fa82a54e26b952",
+    "examples/soundcheck-2d/scene.toml": "72642294636d5736086f45708388d6b51c6c2259822fa49bd6a8b4aa23355aeb",
+    "examples/soundcheck-2d/script.ts": "85570f2b354289e9e0cc2bffab0b5e446d205da2d5993dd466839248d5f480db",
+    "examples/soundcheck-2d/replay.json": "e78b7dfa446f4016430e436c714a970454380e6c3277d14e8cc6af261a14e833",
+    "examples/soundcheck-2d/profile.toml": "78ec634a5e5cab17ef5270e017ebd0bb38022d8535b3308797d2a4ec521ca57c",
+    "examples/soundcheck-2d/profile.ts": "425c2c1075b50a530149ebdf8d946a2722b383f4a266a9aac6c6d6d4a96921a7",
+    "examples/soundcheck-2d/profile.json": "fe67aad61bbfdf3f63605c69b11f7608c5e6ba079d5b11e8d99b969573d2bd14",
+    "docs/top-down-2d.md": "39e7aa1997ce5b653623c420db6208fe173b290ca1b3a2c75bc1c32bdad08687",
+    "docs/menu-controls.md": "021c71df6504061eb209e93fc3408200f7d6dfa41cf0b55dc9571f05ae2004d7",
+    "docs/input-profiles.md": "ba3c798a3a788d238f7abee404d2a64f7467e80759d1a12a4c500d7733b843e4",
+    "docs/audio-mixing.md": "53c3e4b43579a4aa73cbd5b03dc067d3e7d3d41f6ce28865c82a15f92b4d2be4",
+    "docs/audio-streaming.md": "c1fb8a1c1df17e6dd6947ef4a500ddf46c6d9d2fa1de32ba748f6c0f3728f2fd",
+    "docs/text-input.md": "97520f986a33b1691d89f7bf77288c3e6226325199825be638fbe1dfb9eb35a7",
+    "docs/localization.md": "125bc623ce3781eacf0e222236a57575e1102eae54538962b3efc3fe9f4afba9",
+    "crates/kardyn-cli/templates/top-down-2d/scene.toml": "4dc900d3f8cfe7c5b2510ea972dcc1a7baf1f47581a4e5cb037888508baefe5e",
+    "crates/kardyn-cli/templates/top-down-2d/script.ts": "3cffa7a8cf5c3dbe6f8508c9af8e772c76c9535b59461ceeca5fec2ee2c7d78d",
+    "docs/browser.md": "2cfcc86ef3141216beb5306b814589e3a14d5ec1d8eb76f6a5a6299675ab3e81",
+    "docs/project-validation.md": "38119b6c270b9f63eb9fee02341cc1dc10ef7f80f2bca1481c0afad45f125830",
+    "crates/kardyn-cli/src/init.rs": "d3421c96351ab4f2be09f22f14f0dba8233d032619c796c0b2809270cf485d68",
+    "docs/signal-drift.md": "07083b52ac348f7e77534e266d4d9a3c21c32b083f45b993bd9f1d8618f8896d",
+    "examples/signal-drift/scene.toml": "724cb3734ee891fa24692c40fbacb3d3ba36081171275e823b6d372c835f564c",
+    "examples/signal-drift/title.ts": "3be18def3d30fbb01a207956180b5caee6a8af9c625f618660dbea401c9fa53f",
+    "examples/signal-drift/arena.toml": "18aeb2b1e883b09134de4a77d10b87ac863f34104c85a8bdf9ba439dcdfd2337",
+    "examples/signal-drift/arena.ts": "7b8bb6a3c5d2d7d3fa2fbbdecce98e2671dd1eb78ae1a92c9364bc6f16527104",
+    "examples/signal-drift/summary.toml": "b7c2a804692caee05513e8ce21b88e9281d6a38d438a4640691baa5eab287e90",
+    "examples/signal-drift/summary.ts": "89d4718ba491da711d1b2ed6f229481ff3ce7bc65bee6c55dc95534e8b2eb170",
+    "examples/signal-drift/shared.ts": "44dbd44f1ed0d4b5186fa7d1102ed5171d8a6f0ee15ea3cfeae063b3c3b6e419",
+    "examples/signal-drift/replay.json": "b39bfa8c85c8871c830e2d99317767e00e07877e8fead7f4812933d2b5ca2051",
+    "docs/relay-arena.md": "9ac9407a0e1ba6d4db16d583a058c0d4586fa55a430573d7f6613c1d8aba1478",
+    "examples/relay-arena/scene.toml": "217b4eb3cf42b7c8ff4b8a80d094ef7a5e1760bfccdb04f04caf7c1205d427ff",
+    "examples/relay-arena/script.ts": "60c219463195a94d3181d8b0067b8c790414ae2718b6e19b1994ed1843cef891",
+    "examples/relay-arena/replay.json": "ef336c9d5d16c51c9566209b8730d5ad7b5a790792ae6deafae1f2e0b9d2dc97",
+    "ROADMAP.md": "4499c1cfc25d4bd6e562c9d81eb509af1dadd73f7a9c49772427cc609eeeda43",
+    "skills/kardyn-mcp-testing/SKILL.md": "597f76fea3646946a92cc51f475afb0351f0c6e0077d2186da9e14bc86622f74",
+    "crates/kardyn-cli/templates/third-person-3d/scene.toml": "6fb5db1db2d2dd8546a470af2c631ab468691da5786df27350ffee95dc326cd7",
+    "crates/kardyn-cli/templates/third-person-3d/script.ts": "b502f1f9cb2dc6e612539db8c33e8f8a4c3eb5f2f513d498f0a29a75c6d3a892",
+    "crates/kardyn-cli/templates/third-person-3d/abilities.ts": "6ffac724f0f62c6481298dad8db937445de2d1ed3a635d0c5321e8eeb505f163",
+    "crates/kardyn-cli/templates/third-person-3d/equipment.ts": "0732b264decfc06841290143cdffbc0c14ebc53f16f77603daa8f6039a1d105e",
+    "crates/kardyn-cli/templates/third-person-3d/replay.json": "c17c00ddd768ffdd066a6e156e3e04b48aa352a4d218d9f938d92ad3c25abc6c",
+    "crates/kardyn-cli/templates/third-person-3d/combat.json": "946a079a00db1333d559cb8b80a264ca03c9a9a0fc77ae61dfc0f6ae71e700b6",
+    "crates/kardyn-cli/templates/third-person-3d/abilities.json": "3989961c3d4c075db7032979bb7a348c8ff39ee9078dade7cd0aeb931ebf26d4",
+    "crates/kardyn-cli/templates/third-person-3d/equipment.json": "afb01bfd845d9e4b77cbd2eeaa25cbd39cc9cb972ce0322e1aaab8db3e7b6a93",
+    "crates/kardyn-cli/templates/third-person-3d/ability-drill.json": "b409120b6543f6c40f828428fa0dd734b3156deb8943325baa551cd613effac7",
+    "docs/target-validation.md": "2527f36d5be7713e4570b548177303539dc86dfd9cc7d3957402bdb01dce1634",
+    "docs/upgrade-checks.md": "aacac51a1529deb7b07f3f32f5f6ba29c851839f881366a4514e3ab8d26ddfd1",
+    "Cargo.toml": "b45fcf11462917a24e19a8f245648479549b295d711aa97241cd9ecb9884b190",
+    "docs/fingerprints-and-telemetry.md": "6d72f960c58c2e012ab91abf8ba9890dc9092d0e6e153276d53fd60d01d3df5d",
+    "docs/inventory.md": "6b44d67913413a70abeae73433821959d4da616b521814d706cea619c1d0d2cb",
+    "docs/streaming.md": "a336ca40400b7770941b276b0390f8c008cd95538c46cb99ad000bc5c33c9b6b",
+    "docs/perf-gate.md": "5652ad88f34fc1df4423a612f09f987b9e446145a9a16503a6a3e81f655c7668",
+    "docs/architecture.md": "b7ebf691525ea6c4e1aefc3f92eb930715d17dff2bb894688a5847b62ccb1474",
+    "docs/profiling.md": "f3091fc00a11496e099d8b456845585d62c7a6b4cc4793575ea50df299983293",
+    "docs/instance-passes.md": "26d2fcd0aafb838b2656e8177e83fab9d3a0f6925a2d88393b079376d5e85d94",
+    "docs/benchmarks/stress-scenes.md": "da362ced86c183cf3adab3260214c2482744baa4e503b4d9be25cb017df20335",
+    "crates/kardyn-runtime/examples/scene_soak.rs": "9e1974c839964d11594a89154061502920656dae51a278267d7498712dbf109a",
+    "scripts/perf-gate.py": "0bba1aba0fd077df52ede8abc183b4d8545e65db48cc528d1ad24afd6ebb6d6a",
+    "docs/benchmarks/README.md": "6f30a2a3adbe200db289d0b82105aba642c683bd9862fbe7594b165e12fcd4b6",
+    "docs/entity-pools.md": "6293f450e60a18826718796a5d6bbfaf106c8e93f9dd189e28cea3e38380134e",
+    "scripts/check-desktop.py": "9837a9fad14c17eaf9669c0ae124994149511c7cf62b1c3b877876fd3b4d13d1",
+    "crates/kardyn-cli/src/project/doctor.rs": "2edebe6b585b800a7a330cfdbe8ede8a1c9b33a126b2416994193540378c3a58",
+    "crates/kardyn-cli/src/upgrade.rs": "58440cba1ef89ff15ccc9bd135e649d1fafb68d8cb5e0cacd43c8f27399c84a1"
+  },
+  "vendored": {
+    "kardyn.d.ts": "sdk/kardyn.d.ts",
+    "LICENSE": "LICENSE",
+    "release-notes.md": "docs/v0.28.0.md",
+    "multiplayer.md": "docs/multiplayer.md",
+    "network-scripting.md": "docs/network-scripting.md",
+    "top-down-2d.md": "docs/top-down-2d.md",
+    "menu-controls.md": "docs/menu-controls.md",
+    "input-profiles.md": "docs/input-profiles.md",
+    "audio-mixing.md": "docs/audio-mixing.md",
+    "audio-streaming.md": "docs/audio-streaming.md",
+    "text-input.md": "docs/text-input.md",
+    "localization.md": "docs/localization.md",
+    "browser.md": "docs/browser.md",
+    "project-validation.md": "docs/project-validation.md",
+    "signal-drift.md": "docs/signal-drift.md",
+    "relay-arena.md": "docs/relay-arena.md",
+    "target-validation.md": "docs/target-validation.md",
+    "upgrade-checks.md": "docs/upgrade-checks.md",
+    "fingerprints-and-telemetry.md": "docs/fingerprints-and-telemetry.md",
+    "inventory.md": "docs/inventory.md",
+    "streaming.md": "docs/streaming.md",
+    "perf-gate.md": "docs/perf-gate.md",
+    "architecture.md": "docs/architecture.md",
+    "profiling.md": "docs/profiling.md",
+    "instance-passes.md": "docs/instance-passes.md",
+    "stress-scenes.md": "docs/benchmarks/stress-scenes.md",
+    "README.md": "docs/benchmarks/README.md",
+    "entity-pools.md": "docs/entity-pools.md"
+  },
+  "fixtures": [
+    {
+      "source": "examples/sanctuary-3d/caldera.toml",
+      "target": "caldera/scene.toml",
+      "replacements": [
+        [
+          "path = \"caldera.ts\"",
+          "path = \"script.ts\""
+        ]
+      ]
+    },
+    {
+      "source": "examples/sanctuary-3d/caldera.ts",
+      "target": "caldera/script.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/sanctuary-3d/assets/twilight_skybox.png",
+      "target": "caldera/assets/twilight_skybox.png",
+      "replacements": []
+    },
+    {
+      "source": "examples/third-person-3d/impact.toml",
+      "target": "impact-lab/scene.toml",
+      "replacements": [
+        [
+          "path = \"impact.ts\"",
+          "path = \"script.ts\""
+        ]
+      ]
+    },
+    {
+      "source": "examples/third-person-3d/impact.ts",
+      "target": "impact-lab/script.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/third-person-3d/assets/courier.glb",
+      "target": "impact-lab/assets/courier.glb",
+      "replacements": []
+    },
+    {
+      "source": "examples/soundcheck-2d/scene.toml",
+      "target": "soundcheck-2d/scene.toml",
+      "replacements": []
+    },
+    {
+      "source": "examples/soundcheck-2d/script.ts",
+      "target": "soundcheck-2d/script.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/soundcheck-2d/replay.json",
+      "target": "soundcheck-2d/replay.json",
+      "replacements": []
+    },
+    {
+      "source": "examples/soundcheck-2d/profile.toml",
+      "target": "soundcheck-2d/profile.toml",
+      "replacements": []
+    },
+    {
+      "source": "examples/soundcheck-2d/profile.ts",
+      "target": "soundcheck-2d/profile.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/soundcheck-2d/profile.json",
+      "target": "soundcheck-2d/profile.json",
+      "replacements": []
+    },
+    {
+      "source": "crates/kardyn-cli/templates/top-down-2d/scene.toml",
+      "target": "relay-garden/scene.toml",
+      "replacements": [
+        [
+          "name = __PROJECT_NAME__",
+          "name = \"relay-garden\""
+        ]
+      ]
+    },
+    {
+      "source": "crates/kardyn-cli/templates/top-down-2d/script.ts",
+      "target": "relay-garden/script.ts",
+      "replacements": []
+    },
+    {
+      "source": "examples/signal-drift/scene.toml",
+      "target": "signal-drift/scene.toml",
+      "replacements": []
+    },
+    {
+      "source": "examples/signal-drift/title.ts",
+      "target": "signal-drift/title.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/signal-drift/arena.toml",
+      "target": "signal-drift/arena.toml",
+      "replacements": []
+    },
+    {
+      "source": "examples/signal-drift/arena.ts",
+      "target": "signal-drift/arena.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/signal-drift/summary.toml",
+      "target": "signal-drift/summary.toml",
+      "replacements": []
+    },
+    {
+      "source": "examples/signal-drift/summary.ts",
+      "target": "signal-drift/summary.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/signal-drift/shared.ts",
+      "target": "signal-drift/shared.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/signal-drift/replay.json",
+      "target": "signal-drift/replay.json",
+      "replacements": []
+    },
+    {
+      "source": "examples/relay-arena/scene.toml",
+      "target": "relay-arena/scene.toml",
+      "replacements": []
+    },
+    {
+      "source": "examples/relay-arena/script.ts",
+      "target": "relay-arena/script.ts",
+      "replacements": [
+        [
+          "../../sdk/kardyn",
+          "./sdk/kardyn"
+        ]
+      ]
+    },
+    {
+      "source": "examples/relay-arena/replay.json",
+      "target": "relay-arena/replay.json",
+      "replacements": []
+    }
+  ],
+  "retained_docs_fixtures": [
+    "first-2d",
+    "first-3d",
+    "systems",
+    "initialization",
+    "network-offline"
+  ],
+  "generated_replay": {
+    "source": "crates/kardyn-cli/src/init.rs",
+    "target": "relay-garden/replay.json",
+    "project_name": "relay-garden"
+  }
+}

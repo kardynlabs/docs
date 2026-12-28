@@ -1,0 +1,58 @@
+[scene]
+name = "first-3d"
+mode = "3d"
+fixed_dt = 0.016666668
+gravity = [0.0, -9.81, 0.0]
+seed = 1
+background = [0.09, 0.12, 0.18, 1.0]
+default_ticks = 120
+
+[camera]
+position = [4.5, 3.5, 6.0]
+target = [0.0, 1.0, 0.0]
+fov_deg = 45.0
+
+[lighting]
+direction = [0.45, 0.85, 0.55]
+color = [1.0, 0.96, 0.90]
+intensity = 1.25
+shadows = true
+
+[[scripts]]
+path = "script.ts"
+
+[[entities]]
+name = "floor"
+[entities.transform]
+position = [0.0, 0.0, 0.0]
+[entities.body]
+body_type = "static"
+friction = 0.6
+restitution = 0.2
+[entities.collider]
+shape = "plane"
+normal = [0.0, 1.0, 0.0]
+half_extent = 20.0
+[entities.render]
+primitive = "plane"
+color = [0.34, 0.38, 0.45, 1.0]
+roughness = 0.85
+
+[[entities]]
+name = "crate"
+tags = ["prop"]
+[entities.transform]
+position = [0.0, 2.5, 0.0]
+[entities.body]
+body_type = "dynamic"
+mass = 1.5
+friction = 0.5
+restitution = 0.2
+[entities.collider]
+shape = "box"
+half_extents = [0.5, 0.5, 0.5]
+[entities.render]
+primitive = "box"
+color = [0.90, 0.55, 0.24, 1.0]
+metallic = 0.1
+roughness = 0.45

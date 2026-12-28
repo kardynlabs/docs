@@ -55,6 +55,10 @@ Use the [benchmark guide](/v0.26.0/guides/perf-gate) to compare builds on the sa
 
 Use the [desktop packaging guide](/v0.27.0/guides/upgrade) to test relocated exports and the [browser guide](/v0.27.0/guides/browser) for runtime checks.
 
+## Project diagnostics
+
+Trace replay checkpoints and run the [project checks](/v0.28.0/guides/upgrade) before export to find broken dependencies and review the SDK and project metadata.
+
 ## Planned milestones
 
 1. Verify recovery with representative projects on each supported desktop platform.
