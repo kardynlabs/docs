@@ -173,6 +173,26 @@ export function prepareRelease({ version, releaseJson, tagCommit, check = false,
   ]);
   for (const [slug, source] of Object.entries(guideSources)) {
     let body = readSource(source).toString();
+    if (version === 'v0.29.0' && slug === 'upgrade') {
+      // The tagged playtest notes predate the signed desktop downloads.
+      const start = body.indexOf('## Use a desktop test build');
+      const end = body.indexOf('## Try the two starter games');
+      if (start < 0 || end <= start) throw new Error('Review the desktop playtest instructions.');
+      body = body.slice(0, start) + `## Install the desktop release
+
+[Install Kardyn v0.29.0](./installation) or unpack the [release archive](${publication.url}) for Linux, Windows, Apple Silicon or Intel Mac. Run \`kardyn --version\` and check for \`kardyn 0.29.0\`. If you unpacked the archive, use \`./kardyn\` or \`.\\kardyn.exe\` from the extracted folder.
+
+[Share your results in the playtest discussion](${repository}/issues/85), even if everything worked. Include the version and platform you tested.
+
+` + body.slice(end).replace('Export a standalone game for your current desktop,', `Build standalone games for your current desktop.
+
+\`\`\`sh
+kardyn export --native drift/scene.toml --out drift-build
+kardyn export --native beacon/scene.toml --out beacon-build
+\`\`\`
+
+For each game,`);
+    }
     if (slug === 'browser') {
       const start = body.indexOf('## Export and play');
       if (start < 0) throw new Error('Review the upstream browser guide before cutting over.');

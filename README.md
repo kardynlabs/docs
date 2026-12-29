@@ -1,6 +1,6 @@
 # Kardyn developer documentation
 
-Standalone developer documentation for Kardyn. **v0.28.0** is the current release. The site includes versioned Markdown guides, local full-text search and an API reference generated from each release's SDK.
+Standalone developer documentation for Kardyn. **v0.29.0** is the current release. The site includes versioned Markdown guides, local full-text search and an API reference generated from each release's SDK.
 
 ## GitHub Pages
 
@@ -54,10 +54,10 @@ The theme uses system fonts, graphite surfaces and mint/teal accents with light 
 
 ## Validate gameplay with the official engine
 
-Use the official v0.28.0 executable to run the gameplay and export checks.
+Use the official v0.29.0 executable to run the gameplay and export checks.
 
 ```sh
-KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.28.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
+KARDYN_TELEMETRY=0 KARDYN_VERSION=v0.29.0 KARDYN_BIN=/absolute/path/to/kardyn npm run test:engine
 ```
 
 Set `KARDYN_VERSION` and `KARDYN_BIN` to a matching earlier release to verify its examples. For v0.23.0 the script validates the project graphs, runs eleven headless projects, checks replay acceptance and rejection, verifies packages and generates native and web export artifacts. It also checks Caldera's simulation profiling sections and physics overlay, then packages and reruns the scene. Evidence goes under `.verification/`. Strict TypeScript checking runs in `npm test`.
@@ -76,7 +76,7 @@ The v0.19.0 SDK, license and copied fixtures are pinned to engine commit `882fc6
 
 The v0.18.0 SDK, license and copied fixtures are pinned to engine commit `1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2`. See `vendor/v0.18.0/provenance.json` for the upstream SHA-256 digests, local fixture adjustments and publication metadata. The v0.17.0 snapshot has its own provenance in `vendor/v0.17.0/provenance.json`.
 
-The version registry in `scripts/versions.mjs` drives API generation, navigation, example checks and SDK downloads. Each API index includes its SDK digest and pinned source links. Download the current SDK from `/sdk/v0.28.0/`.
+The version registry in `scripts/versions.mjs` drives API generation, navigation, example checks and SDK downloads. Each API index includes its SDK digest and pinned source links. Download the current SDK from `/sdk/v0.29.0/`.
 
 ## Publish v0.24.0 or a later docs release
 
@@ -199,4 +199,4 @@ Run the engine checks above with the matching binary. Build and check the landin
 
 To add a version, copy its exact SDK and license, add reviewed guides and examples, register it, then run `npm test`, root and `DOCS_BASE=/docs/` builds/link checks, and `test:engine` with its matching executable. Compare published packages before publishing the docs. Preserve all prior pages, snapshots and examples.
 
-[v0.28.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.28.0) · [v0.28.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.28.0)
+[v0.29.0 source](https://github.com/kardynlabs/kardyn-engine/tree/v0.29.0) · [v0.29.0 release](https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.29.0)

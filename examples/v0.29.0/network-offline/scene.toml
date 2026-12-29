@@ -1,0 +1,7 @@
+[scene]
+name = "network-offline"
+mode = "2d"
+default_ticks = 120
+
+[[scripts]]
+path = "script.ts"

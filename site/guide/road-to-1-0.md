@@ -59,6 +59,10 @@ Use the [desktop packaging guide](/v0.27.0/guides/upgrade) to test relocated exp
 
 Trace replay checkpoints and run the [project checks](/v0.28.0/guides/upgrade) before export to find broken dependencies and review the SDK and project metadata.
 
+## Project validation
+
+Follow the [project validation guide](/v0.29.0/guides/upgrade) to exercise desktop exports and record separate results for replay, memory and hands-on testing.
+
 ## Planned milestones
 
 1. Verify recovery with representative projects on each supported desktop platform.
