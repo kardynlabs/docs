@@ -1,3 +1,5 @@
+import preview from '../../scripts/preview.json';
+import { previewNotice } from '../../scripts/preview.mjs';
 import { defineConfig } from 'vitepress';
 import { readdirSync } from 'node:fs';
 import { versions, documentedVersions, previews } from '../../scripts/versions.mjs';
@@ -64,6 +66,14 @@ export default defineConfig({
   description: 'Build deterministic 2D and 3D games. Developer guides and API for verified Kardyn releases.',
   base,
   cleanUrls: true,
+  markdown: {
+    config(md) {
+      const notice = previewNotice(preview, latestRelease.version);
+      md.core.ruler.before('normalize', 'kardyn-preview', state => {
+        state.src = state.src.replace('<!-- kardyn-preview -->', notice);
+      });
+    },
+  },
   lastUpdated: false,
   head: [['meta', { name: 'theme-color', content: '#172522' }]],
   themeConfig: {
