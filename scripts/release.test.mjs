@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 
 import { prepareRelease, releaseAssets, validatePublication } from './release.mjs';
+import { previewNotice } from './preview.mjs';
 import { latest, versions } from './versions.mjs';
 
 const version = 'v0.24.0';
@@ -31,6 +32,15 @@ function tree(root) {
       return [path.slice(root.length + 1), hash(readFileSync(path))];
     }));
 }
+
+test('beta guidance keeps the preview separate from stable installation', () => {
+  const roadmap = readFileSync('site/guide/road-to-1-0.md', 'utf8');
+  assert.match(roadmap, /## Beta compatibility checks/);
+  assert.match(roadmap, /<!-- kardyn-preview -->/);
+  assert.match(previewNotice(null, 'v0.29.0'), /In development for v1\.0\.0-beta/);
+  assert.doesNotMatch(roadmap, /(?:KARDYN_VERSION=|\/releases\/(?:tag|download)\/)v1\.0\.0-(?:beta|rc)/);
+  assert.doesNotMatch(latest, /-(?:beta|rc)/);
+});
 
 test('v0.24.0 release defaults follow published provenance', () => {
   const roadmap = readFileSync('site/guide/road-to-1-0.md', 'utf8');
@@ -224,4 +234,22 @@ test('tagged cutover is read-only in check mode, retryable, and preserves publis
   }
   assert.equal(JSON.parse(read('scripts/published-releases.json'))[0].version, laterTag);
   assert.match(read('site/index.md'), /link: \/v0\.25\.0\/guides\/quickstart/);
+});
+
+test('preview notices require a complete record and retire with stable 1.0', () => {
+  const stable = 'v0.29.0';
+  for (const tag of ['v1.0.0-beta', 'v1.0.0-rc']) {
+    const sha256 = Object.fromEntries(releaseAssets(tag).map(name => [name, 'a'.repeat(64)]));
+    const record = { stable, tag, commit: 'b'.repeat(40), published: '2025-01-01T00:00:00Z', sha256 };
+    const notice = previewNotice(record, stable);
+    assert.ok(notice.includes(repository + '/releases/tag/' + tag));
+    assert.ok(notice.includes(repository + '/tree/' + record.commit));
+    assert.ok(notice.includes('/v0.29.0/guides/installation'));
+    assert.doesNotMatch(previewNotice(record, 'v1.0.0'), /beta|rc|preview/);
+    for (const patch of [{ stable: 'v0.28.0' }, { tag: 'v1.0.0' }, { commit: 'bad' }, { sha256: {} }]) {
+      assert.throws(() => previewNotice({ ...record, ...patch }, stable), /Invalid preview/);
+    }
+    sha256['kardyn-' + tag + '-wasm32.tar.gz'] = 'bad';
+    assert.throws(() => previewNotice(record, stable), /Invalid preview assets/);
+  }
 });

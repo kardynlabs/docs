@@ -1,6 +1,6 @@
 # The path to Kardyn 1.0
 
-Start with the [v0.24.0 installation guide](/v0.24.0/guides/installation), [project upgrade guide](/v0.24.0/guides/upgrade) and [target validation](/v0.24.0/guides/target-validation).
+Start with the [v0.29.0 installation guide](/v0.29.0/guides/installation), [project validation checks](/v0.29.0/guides/upgrade) and [target validation](/v0.29.0/guides/target-validation).
 
 ## 1.0 candidate support matrix
 
@@ -28,7 +28,7 @@ Review the preview before opting in.
 kardyn upgrade ./my-game --apply
 ```
 
-Compare the project ID with the UUID in the backup. If you need to move back to v0.23.0, use the original project copy or restore the legacy marker from the backup. Keep rollback tests on a separate copy of player data. See the [published upgrade guide](/v0.24.0/guides/upgrade) and [save compatibility notes](/v0.24.0/guides/save-compatibility) for the current release.
+Compare the project ID with the UUID in the backup. If you need to move back to v0.23.0, use the original project copy or restore the legacy marker from the backup. Keep rollback tests on a separate copy of player data. See the [published upgrade guide](/v0.24.0/guides/upgrade) and [save compatibility notes](/v0.24.0/guides/save-compatibility) for the original migration procedure.
 
 ## Test the targets you plan to ship
 
@@ -62,6 +62,38 @@ Trace replay checkpoints and run the [project checks](/v0.28.0/guides/upgrade) b
 ## Project validation
 
 Follow the [project validation guide](/v0.29.0/guides/upgrade) to exercise desktop exports and record separate results for replay, memory and hands-on testing.
+
+## Beta compatibility checks
+
+<!-- kardyn-preview -->
+
+1. Compare the TypeScript declarations in both SDKs. Check your scripts with strict type checking. Review changes to parameters, return types and target support, including types used by your lifecycle hooks.
+2. Run your existing build commands unchanged. If you consume JSON, compare the schema version, fields, exit status and diagnostics on successful and failing inputs.
+3. Replay an input log from the original game. Compare scene transitions, inventory and score. Run the [save and rollback check](#save-and-rollback-check) on your exported game.
+4. Report reproducible differences with the OS, architecture and both engine versions. Remove private paths and player data.
+
+Check compatibility for the documented desktop workflow and SDK declarations marked `@stability stable-candidate`. Experimental APIs and browser support limits remain separate. See the [SDK annotations](/v0.29.0/guides/target-validation#sdk-target-and-stability-annotations).
+
+### Check a replay with your agent
+
+Use a copy of your project. Give your agent the paths to both executables, the entry scene and a recorded input file. For Signal Drift, compare the output of this command with each executable from the same game directory.
+
+```sh
+kardyn inspect scene.toml --replay replay.json --ticks 420 --every 60 --compact
+```
+
+Compare the scene name, tick and script state at each of the eight checkpoints. If a run diverges, record the first differing tick and a minimal reproduction in [issue #85](https://github.com/kardynlabs/kardyn-engine/issues/85).
+
+For clients using `kardyn mcp`, send one JSON-RPC 2.0 object per line with a string or integer request ID. Start a replay with `step`, then omit `replay` on subsequent steps to continue it. Inspect the active session without passing `ticks`, `replay` or `reset`. A successful reset replaces the active session.
+
+### Save and rollback check
+
+The beta checks for duplicate keys in native save slots and preferences. If recovery rejects a damaged file, keep the complete data directory for diagnosis and restore a known good copy in a separate location.
+
+1. Close the original game. Back up the build and its complete player data directory, including preferences and hidden files. Record a checkpoint and one setting you can easily recognize.
+2. Give the new build a separate copy of the player data. Keep the same project ID. For native exports, set `KARDYN_GAME_DATA_HOME` to an absolute test directory containing the copied `kardyn/games/<project-id>/saves` tree. Confirm that the checkpoint and setting match.
+3. Advance to a new checkpoint, change the setting and save. Quit completely and relaunch the new build. Check both changes persisted.
+4. Restore the old build and its matching backup into another test directory. Point `KARDYN_GAME_DATA_HOME` there before launching the old game. Verify the original values. Keep the newer saves separate and restore your normal environment when finished.
 
 ## Planned milestones
 
