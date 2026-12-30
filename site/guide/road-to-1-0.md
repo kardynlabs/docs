@@ -86,6 +86,24 @@ Compare the scene name, tick and script state at each of the eight checkpoints. 
 
 For clients using `kardyn mcp`, send one JSON-RPC 2.0 object per line with a string or integer request ID. Start a replay with `step`, then omit `replay` on subsequent steps to continue it. Inspect the active session without passing `ticks`, `replay` or `reset`. A successful reset replaces the active session.
 
+### Investigate script order
+
+**In development for the beta.** A replay can pass twice even if two scripts compete for one action. For example, when two scripts start a swing for the same actor on the same tick, the first request can succeed and the second can fail. With a development build, run this in a project that has a replay.
+
+```sh
+kardyn order-check scene.toml --replay replay.json --ticks 420
+```
+
+Your agent can use the MCP tool `order_check` with the same `scene`, `replay` and `ticks`. The tool runs an isolated test and leaves your active session alone. It checks fixed updates, collisions and after-fixed updates. It records the first two distinct script entries calling `state.set` for one key or `startMelee` for one actor on the same tick.
+
+Read `conflicts` in the JSON report. Check the script names, zero-based script indices, hook names and melee `accepted` values. If the order matters, add a `world.assert` for the expected result. If `truncated` is true, the scan omitted some requests or conflicts. A clean result covers only the operations and ticks observed.
+
+### Compare scene changes in a browser
+
+**In development for the beta.** Export with the candidate CLI and serve the entire folder over HTTP. Hold a movement key through a scene change. The destination should see it held immediately, without a second press. A transition requested in `onInit` should wait for the first fixed tick to finish.
+
+Try two scripts that import the same counter. Both should see the same counter within one scene. Change scenes or restart the game and the counter should start fresh. Use world state for values that should survive a scene change. For overlapping 2D sensors, compare the number and order of collision callbacks with a native replay. Physics differences can still change which objects touch.
+
 ### Save and rollback check
 
 The beta checks for duplicate keys in native save slots and preferences. If recovery rejects a damaged file, keep the complete data directory for diagnosis and restore a known good copy in a separate location.
