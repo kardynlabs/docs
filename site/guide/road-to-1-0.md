@@ -67,10 +67,12 @@ Follow the [project validation guide](/v0.29.0/guides/upgrade) to exercise deskt
 
 <!-- kardyn-preview -->
 
+The beta freezes the documented CLI, MCP schemas and TypeScript declarations marked `stable-candidate` for compatibility testing. Experimental APIs can still change. Keep the two executables in separate directories. Use the full path to the beta binary if your PATH still points to the stable release.
+
 1. Compare the TypeScript declarations in both SDKs. Check your scripts with strict type checking. Review changes to parameters, return types and target support, including types used by your lifecycle hooks.
 2. Run your existing build commands unchanged. If you consume JSON, compare the schema version, fields, exit status and diagnostics on successful and failing inputs.
 3. Replay an input log from the original game. Compare scene transitions, inventory and score. Run the [save and rollback check](#save-and-rollback-check) on your exported game.
-4. Report reproducible differences with the OS, architecture and both engine versions. Remove private paths and player data.
+4. Share [test results in issue #85](https://github.com/kardynlabs/kardyn-engine/issues/85) with your OS, CPU architecture and both engine versions. Include the first failing tick or step if you found a difference. Remove private paths and player data.
 
 Check compatibility for the documented desktop workflow and SDK declarations marked `@stability stable-candidate`. Experimental APIs and browser support limits remain separate. See the [SDK annotations](/v0.29.0/guides/target-validation#sdk-target-and-stability-annotations).
 
@@ -82,13 +84,13 @@ Use a copy of your project. Give your agent the paths to both executables, the e
 kardyn inspect scene.toml --replay replay.json --ticks 420 --every 60 --compact
 ```
 
-Compare the scene name, tick and script state at each of the eight checkpoints. If a run diverges, record the first differing tick and a minimal reproduction in [issue #85](https://github.com/kardynlabs/kardyn-engine/issues/85).
+Compare the scene name, tick and script state at each of the eight checkpoints. When comparing different CPU architectures, check the first differing field. Small differences in 3D transforms can change a snapshot hash even when the gameplay results match. If a run diverges, record the first differing tick and a minimal reproduction in [issue #85](https://github.com/kardynlabs/kardyn-engine/issues/85).
 
 For clients using `kardyn mcp`, send one JSON-RPC 2.0 object per line with a string or integer request ID. Start a replay with `step`, then omit `replay` on subsequent steps to continue it. Inspect the active session without passing `ticks`, `replay` or `reset`. A successful reset replaces the active session.
 
 ### Investigate script order
 
-**In development for the beta.** A replay can pass twice even if two scripts compete for one action. For example, when two scripts start a swing for the same actor on the same tick, the first request can succeed and the second can fail. With a development build, run this in a project that has a replay.
+A replay can pass twice even if two scripts compete for one action. For example, when two scripts start a swing for the same actor on the same tick, the first request can succeed and the second can fail. From a copy of your game, run the beta CLI with a recorded input file.
 
 ```sh
 kardyn order-check scene.toml --replay replay.json --ticks 420
@@ -100,7 +102,7 @@ Read `conflicts` in the JSON report. Check the script names, zero-based script i
 
 ### Compare scene changes in a browser
 
-**In development for the beta.** Export with the candidate CLI and serve the entire folder over HTTP. Hold a movement key through a scene change. The destination should see it held immediately, without a second press. A transition requested in `onInit` should wait for the first fixed tick to finish.
+Export with the beta CLI and serve the entire folder over HTTP. Hold a movement key through a scene change. The destination should see it held immediately, without a second press. A transition requested in `onInit` should wait for the first fixed tick to finish.
 
 Try two scripts that import the same counter. Both should see the same counter within one scene. Change scenes or restart the game and the counter should start fresh. Use world state for values that should survive a scene change. For overlapping 2D sensors, compare the number and order of collision callbacks with a native replay. Physics differences can still change which objects touch.
 
