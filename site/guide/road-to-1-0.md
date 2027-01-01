@@ -115,6 +115,17 @@ The beta checks for duplicate keys in native save slots and preferences. If reco
 3. Advance to a new checkpoint, change the setting and save. Quit completely and relaunch the new build. Check both changes persisted.
 4. Restore the old build and its matching backup into another test directory. Point `KARDYN_GAME_DATA_HOME` there before launching the old game. Verify the original values. Keep the newer saves separate and restore your normal environment when finished.
 
+## Release candidate rehearsal
+
+**In development for v1.0.0-rc.** Keep the stable installer and the beta in separate folders. The release rehearsal checks games created by each version independently. For your own game, use a fresh copy of the original project and player data for each run.
+
+1. Record the current version, a checkpoint and one setting. Keep the original export and a backup of the matching saves.
+2. Run the same replay with both executables and compare scene, tick and script state at each checkpoint. Record the first difference.
+3. Export to a new folder. Move it outside the project, launch it twice and check the checkpoint and setting after restarting.
+4. Follow the [rollback check](#save-and-rollback-check) with the original executable and its matching backup. Leave the newer data intact.
+
+When reporting results, include the operating system, CPU architecture and both versions. State which steps you played yourself and which ran headlessly.
+
 ## Planned milestones
 
 1. Verify recovery with representative projects on each supported desktop platform.
