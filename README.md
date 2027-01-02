@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/public/brand/kardyn-on-dark.svg">
+    <img alt="Kardyn developer documentation" width="224" src="site/public/brand/kardyn-on-light.svg">
+  </picture>
+</p>
+
 # Kardyn developer documentation
 
 Standalone developer documentation for Kardyn. **v0.29.0** is the current release. The site includes versioned Markdown guides, local full-text search and an API reference generated from each release's SDK.
