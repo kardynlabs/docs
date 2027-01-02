@@ -75,9 +75,13 @@ export default defineConfig({
     },
   },
   lastUpdated: false,
-  head: [['meta', { name: 'theme-color', content: '#172522' }]],
+  head: [
+    ['meta', { name: 'theme-color', content: '#111716' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
+  ],
   themeConfig: {
-    siteTitle: 'KARDYN / docs',
+    siteTitle: 'Docs',
+    logo: { light: '/brand/kardyn-on-light.svg', dark: '/brand/kardyn-on-dark.svg', alt: 'Kardyn' },
     nav: [
       { text: 'Learn', items: [
         { text: 'Released quickstarts', items: versions.map(({ version }) => ({ text: version, link: `/${version}/guides/quickstart` })) },
