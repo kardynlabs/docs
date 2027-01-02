@@ -65,7 +65,7 @@ Follow the [project validation guide](/v0.29.0/guides/upgrade) to exercise deskt
 
 ## Beta compatibility checks
 
-<!-- kardyn-preview -->
+For the current preview, start with the [release candidate rehearsal](#release-candidate-rehearsal).
 
 The beta freezes the documented CLI, MCP schemas and TypeScript declarations marked `stable-candidate` for compatibility testing. Experimental APIs can still change. Keep the two executables in separate directories. Use the full path to the beta binary if your PATH still points to the stable release.
 
@@ -115,9 +115,22 @@ The beta checks for duplicate keys in native save slots and preferences. If reco
 3. Advance to a new checkpoint, change the setting and save. Quit completely and relaunch the new build. Check both changes persisted.
 4. Restore the old build and its matching backup into another test directory. Point `KARDYN_GAME_DATA_HOME` there before launching the old game. Verify the original values. Keep the newer saves separate and restore your normal environment when finished.
 
+## Release candidate rehearsal
+
+<!-- kardyn-preview -->
+
+Check that the extracted executable prints `kardyn 1.0.0-rc`. Use `./kardyn --version` from the extracted directory on Linux or macOS, or `.\kardyn.exe --version` on Windows. Keep the stable, beta and RC executables in separate folders. The release rehearsal checks games created by each version independently. For your own game, use a fresh copy of the original project and player data for each run.
+
+1. Record the current version, a checkpoint and one setting. Keep the original export and a backup of the matching saves.
+2. Run the same replay with both executables and compare scene, tick and script state at each checkpoint. Record the first difference.
+3. Export to a new folder. Move it outside the project, launch it twice and check the checkpoint and setting after restarting.
+4. Follow the [rollback check](#save-and-rollback-check) with the original executable and its matching backup. Leave the newer data intact.
+
+Share [your results in issue #85](https://github.com/kardynlabs/kardyn-engine/issues/85), including the operating system, CPU architecture and both versions. Describe what worked or the first step that failed. Remove private paths and player data. State which steps you played yourself and which ran headlessly.
+
 ## Planned milestones
 
 1. Verify recovery with representative projects on each supported desktop platform.
 2. Measure performance, expand platform testing and refine developer tooling.
-3. Get external developers to validate the workflow on their own projects.
+3. Review independent developer feedback and resolve blocking issues before the stable 1.0 release.
 4. Use the beta to resolve compatibility issues and the release candidate to verify packages and upgrade paths before 1.0.

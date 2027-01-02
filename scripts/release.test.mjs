@@ -36,6 +36,8 @@ function tree(root) {
 test('beta guidance keeps the preview separate from stable installation', () => {
   const roadmap = readFileSync('site/guide/road-to-1-0.md', 'utf8');
   assert.match(roadmap, /## Beta compatibility checks/);
+  assert.match(roadmap, /## Release candidate rehearsal/);
+  assert.match(roadmap, /rollback check.*#save-and-rollback-check/);
   assert.match(roadmap, /<!-- kardyn-preview -->/);
   assert.match(previewNotice(null, 'v0.29.0'), /In development for v1\.0\.0-beta/);
   assert.doesNotMatch(roadmap, /(?:KARDYN_VERSION=|\/releases\/(?:tag|download)\/)v1\.0\.0-(?:beta|rc)/);
